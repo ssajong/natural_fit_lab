@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NATURAL FIT" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>NATURAL FIT LAB | 내추럴 4분할 웨이트 프로그램</title>
+
+  <!-- Pretendard Typography -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    /* iOS Safe Area Support */
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .main-pad-bottom {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Dark date picker icon */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+    }
+
+    /* Biomechanical SVG Motion Animations */
+    @keyframes pressMotion {
+      0%, 100% { transform: translateY(15px); }
+      45%, 55% { transform: translateY(-15px); }
+    }
+    @keyframes dipMotion {
+      0%, 100% { transform: translateY(-10px); }
+      50% { transform: translateY(14px); }
+    }
+    @keyframes flyLeft {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes flyRight {
+      0%, 100% { transform: rotate(28deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes pullDown {
+      0%, 100% { transform: translateY(-14px); }
+      45%, 55% { transform: translateY(14px); }
+    }
+    @keyframes rowMotion {
+      0%, 100% { transform: translate(12px, 6px); }
+      45%, 55% { transform: translate(-10px, -6px); }
+    }
+    @keyframes seatedRowMotion {
+      0%, 100% { transform: translateX(-14px); }
+      45%, 55% { transform: translateX(12px); }
+    }
+    @keyframes squatMotion {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(18px); }
+    }
+    @keyframes hingeMotion {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(46deg); }
+    }
+    @keyframes legPressMotion {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(14px, -14px); }
+    }
+    @keyframes latRaiseLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(72deg); }
+    }
+    @keyframes latRaiseRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-72deg); }
+    }
+    @keyframes curlMotion {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-82deg); }
+    }
+    @keyframes pushdownMotion {
+      0%, 100% { transform: rotate(-75deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes crunchMotion {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-36deg); }
+    }
+    @keyframes musclePulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; filter: drop-shadow(0 0 6px #10b981); }
+    }
+
+    .anim-press { animation: pressMotion 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-dip { animation: dipMotion 3s ease-in-out infinite; }
+    .anim-fly-l { transform-origin: 74px 48px; animation: flyLeft 3.2s ease-in-out infinite; }
+    .anim-fly-r { transform-origin: 106px 48px; animation: flyRight 3.2s ease-in-out infinite; }
+    .anim-pulldown { animation: pullDown 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-row { animation: rowMotion 2.8s ease-in-out infinite; }
+    .anim-seated-row { animation: seatedRowMotion 2.8s ease-in-out infinite; }
+    .anim-squat { animation: squatMotion 3.2s ease-in-out infinite; }
+    .anim-hinge { transform-origin: 90px 68px; animation: hingeMotion 3.4s ease-in-out infinite; }
+    .anim-legpress { animation: legPressMotion 3s ease-in-out infinite; }
+    .anim-lat-l { transform-origin: 76px 38px; animation: latRaiseLeft 2.8s ease-in-out infinite; }
+    .anim-lat-r { transform-origin: 104px 38px; animation: latRaiseRight 2.8s ease-in-out infinite; }
+    .anim-curl { transform-origin: 86px 52px; animation: curlMotion 2.8s ease-in-out infinite; }
+    .anim-pushdown { transform-origin: 86px 48px; animation: pushdownMotion 2.6s ease-in-out infinite; }
+    .anim-crunch { transform-origin: 90px 66px; animation: crunchMotion 2.8s ease-in-out infinite; }
+    .anim-muscle { animation: musclePulse 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-slate-950">
+
+  <!-- Mobile-First App Container -->
+  <div class="w-full max-w-md min-h-screen bg-slate-900 sm:border-x sm:border-slate-800 flex flex-col relative shadow-2xl">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 pb-3 safe-top flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="dumbbell" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-black tracking-tight text-white leading-none">NATURAL FIT LAB</h1>
+          <p class="text-[10px] text-emerald-400 font-semibold tracking-wider mt-0.5">4-SPLIT HYPERTROPHY</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Rest Timer Toggle -->
+        <button onclick="toggleTimerDrawer()" class="min-w-[44px] min-h-[44px] px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400 flex items-center justify-center gap-1 transition active:scale-95 relative" aria-label="휴식 타이머">
+          <i data-lucide="timer" class="w-4 h-4"></i>
+          <span id="header-timer-mini" class="hidden text-[11px] font-bold tabular-nums text-amber-400">01:30</span>
+          <span id="timer-running-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        </button>
+
+        <!-- Backup / Restore Button -->
+        <button onclick="openBackupModal()" class="min-h-[44px] px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+          <i data-lucide="hard-drive-download" class="w-4 h-4 text-amber-400"></i>
+          <span>백업/복원</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Floating Rest Timer Bar -->
+    <div id="timer-drawer" class="hidden sticky top-[68px] z-20 mx-3 mt-2 p-3.5 rounded-2xl bg-slate-800/95 backdrop-blur-md border border-emerald-500/40 shadow-xl shadow-black/50">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+          <span class="text-xs font-bold text-slate-100">세트 간 휴식 타이머</span>
+        </div>
+        <button onclick="toggleTimerDrawer()" class="p-1.5 text-slate-400 hover:text-white" aria-label="닫기">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div id="timer-display" class="text-3xl font-black tabular-nums text-white tracking-tight">01:30</div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="adjustTimer(-15)" class="min-h-[38px] px-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 active:scale-95">-15초</button>
+          <button onclick="adjustTimer(15)" class="min-h-[38px] px-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 active:scale-95">+15초</button>
+          <button id="timer-start-btn" onclick="toggleTimer()" class="min-h-[38px] px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1 active:scale-95">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> 시작
+          </button>
+          <button onclick="resetTimer()" class="min-w-[38px] min-h-[38px] rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 flex items-center justify-center active:scale-95" aria-label="초기화">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mb-3">
+        <div id="timer-progress" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 100%"></div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5">
+        <button onclick="setTimerPreset(60)" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">60초</button>
+        <button onclick="setTimerPreset(90)" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">90초</button>
+        <button onclick="setTimerPreset(120)" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">120초</button>
+        <button onclick="setTimerPreset(180)" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">180초</button>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 pt-4 main-pad-bottom overflow-y-auto">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: 루틴 (4분할)                                       -->
+      <!-- ========================================================= -->
+      <section id="tab-routine" class="tab-section space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700/80">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Natural 3-Pillar System</span>
+            <span class="text-[11px] text-slate-400">주 4~5회 권장</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            내추럴 근비대의 핵심인 <strong class="text-white">점진적 과부하(우형재)</strong>, <strong class="text-white">생체역학·최대 이완(총총)</strong>, <strong class="text-white">RIR 0~1 실패지점(노익스강)</strong>을 4분할로 통합했습니다.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">우형재 · 탑세트/백오프</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">총총 · 최대이완/궤적</span>
+            <span class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-bold">노익스강 · RIR 0~1</span>
+          </div>
+        </div>
+
+        <!-- Day Selector -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="selectRoutineDay(1)" id="day-pill-1" class="day-pill min-h-[52px] px-1 rounded-xl text-center transition active:scale-95 bg-emerald-500 text-slate-950 font-bold">
+            <div class="text-[10px] opacity-80">DAY 1</div>
+            <div class="text-xs mt-0.5">가슴·삼두</div>
+          </button>
+          <button onclick="selectRoutineDay(2)" id="day-pill-2" class="day-pill min-h-[52px] px-1 rounded-xl text-center transition active:scale-95 bg-slate-800 text-slate-400 border border-slate-700">
+            <div class="text-[10px] opacity-80">DAY 2</div>
+            <div class="text-xs mt-0.5">등·이두</div>
+          </button>
+          <button onclick="selectRoutineDay(3)" id="day-pill-3" class="day-pill min-h-[52px] px-1 rounded-xl text-center transition active:scale-95 bg-slate-800 text-slate-400 border border-slate-700">
+            <div class="text-[10px] opacity-80">DAY 3</div>
+            <div class="text-xs mt-0.5">하체</div>
+          </button>
+          <button onclick="selectRoutineDay(4)" id="day-pill-4" class="day-pill min-h-[52px] px-1 rounded-xl text-center transition active:scale-95 bg-slate-800 text-slate-400 border border-slate-700">
+            <div class="text-[10px] opacity-80">DAY 4</div>
+            <div class="text-xs mt-0.5">어깨·코어</div>
+          </button>
+        </div>
+
+        <!-- Day Header & Send to Log -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div>
+            <h2 id="routine-day-title" class="text-base font-bold text-white">DAY 1: 가슴 &amp; 삼두</h2>
+            <p id="routine-day-subtitle" class="text-xs text-slate-400">상부 가슴 볼륨 + 삼두 장두 신장성 자극</p>
+          </div>
+          <button onclick="sendRoutineToLog()" class="shrink-0 min-h-[40px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-1 transition active:scale-95">
+            <i data-lucide="clipboard-plus" class="w-3.5 h-3.5"></i> 오늘 운동기록으로 보내기
+          </button>
+        </div>
+
+        <!-- Exercise Cards -->
+        <div id="routine-exercise-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: 운동기록 (자유 형식)                               -->
+      <!-- ========================================================= -->
+      <section id="tab-workout" class="tab-section hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700/80 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+              <i data-lucide="pen-line" class="w-4 h-4 text-emerald-400"></i>
+              <span id="workout-form-title">새 운동 기록 작성</span>
+            </h2>
+            <input type="date" id="workout-date" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <!-- Split Selector -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">분할 선택</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="selectLogSplit('2분할')" id="split-btn-2분할" class="split-btn min-h-[42px] rounded-xl text-xs font-bold border transition bg-slate-900 text-slate-400 border-slate-700">2분할</button>
+              <button type="button" onclick="selectLogSplit('3분할')" id="split-btn-3분할" class="split-btn min-h-[42px] rounded-xl text-xs font-bold border transition bg-slate-900 text-slate-400 border-slate-700">3분할</button>
+              <button type="button" onclick="selectLogSplit('4분할')" id="split-btn-4분할" class="split-btn min-h-[42px] rounded-xl text-xs font-bold border transition bg-emerald-500/20 text-emerald-400 border-emerald-500/50">4분할</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Body-Part Chips -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">부위 선택</label>
+            <div id="subpart-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Free-form Textarea -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-semibold text-slate-400">운동 내용 (중량·횟수·세트·메모 자유 기록)</label>
+              <button type="button" onclick="loadRoutineTemplateIntoLog()" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3 h-3"></i> 템플릿 불러오기
+              </button>
+            </div>
+            <textarea id="workout-content" rows="6" placeholder="예)&#10;인클라인 덤벨 프레스&#10;30kg x 8 (탑세트, RIR 1)&#10;26kg x 10 x 3세트&#10;&#10;메모: 견갑 안정성 좋음, 다음 주 32kg 도전" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 leading-relaxed"></textarea>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" id="workout-save-btn" onclick="saveWorkoutLog()" class="flex-1 min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition active:scale-95 flex items-center justify-center gap-1.5">
+              <i data-lucide="save" class="w-4 h-4"></i> 기록 저장하기
+            </button>
+            <button type="button" id="workout-cancel-edit-btn" onclick="cancelEditWorkout()" class="hidden min-h-[44px] px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-xs">
+              취소
+            </button>
+          </div>
+        </div>
+
+        <!-- History Filter & List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-300">운동 기록 히스토리</h3>
+            <div class="flex gap-1">
+              <button onclick="filterWorkoutHistory('전체')" id="hist-filter-전체" class="hist-filter-btn px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950">전체</button>
+              <button onclick="filterWorkoutHistory('2분할')" id="hist-filter-2분할" class="hist-filter-btn px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-400">2분할</button>
+              <button onclick="filterWorkoutHistory('3분할')" id="hist-filter-3분할" class="hist-filter-btn px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-400">3분할</button>
+              <button onclick="filterWorkoutHistory('4분할')" id="hist-filter-4분할" class="hist-filter-btn px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-400">4분할</button>
+            </div>
+          </div>
+          <div id="workout-history-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: 식단기록 (자유 형식 + 매크로)                      -->
+      <!-- ========================================================= -->
+      <section id="tab-diet" class="tab-section hidden space-y-4">
+        <!-- Daily Target & Progress Card -->
+        <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700/80 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Daily Nutrition</span>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-bold text-white">일일 섭취 요약</h2>
+                <button onclick="toggleMacroEdit()" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-2">목표 수정</button>
+              </div>
+            </div>
+            <input type="date" id="diet-date" onchange="renderDietList()" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <!-- Editable Macro Targets Panel -->
+          <div id="macro-edit-panel" class="hidden p-3 rounded-xl bg-slate-900 border border-amber-500/40 space-y-2.5">
+            <div class="text-[11px] font-bold text-amber-400">일일 목표치 설정</div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">칼로리</label>
+                <input type="number" id="target-kcal-input" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">탄수(g)</label>
+                <input type="number" id="target-carbs-input" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">단백(g)</label>
+                <input type="number" id="target-protein-input" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">지방(g)</label>
+                <input type="number" id="target-fat-input" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-1.5">
+              <button onclick="toggleMacroEdit()" class="px-3 py-1.5 rounded-lg bg-slate-700 text-[11px] font-semibold text-slate-200">취소</button>
+              <button onclick="saveMacroTargets()" class="px-3 py-1.5 rounded-lg bg-amber-500 text-[11px] font-bold text-slate-950">목표 저장</button>
+            </div>
+          </div>
+
+          <!-- Calories Bar -->
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300 font-semibold">총 칼로리</span>
+              <span class="font-bold text-white"><span id="sum-kcal" class="text-emerald-400">0</span> / <span id="goal-kcal">2,600</span> kcal</span>
+            </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+              <div id="bar-kcal" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Macros Grid -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">탄수 (목표 <span id="goal-carbs">330</span>g)</div>
+              <div class="text-xs font-bold text-amber-400 mt-0.5"><span id="sum-carbs">0</span>g</div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+                <div id="bar-carbs" class="h-full bg-amber-400 transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">단백 (목표 <span id="goal-protein">160</span>g)</div>
+              <div class="text-xs font-bold text-emerald-400 mt-0.5"><span id="sum-protein">0</span>g</div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+                <div id="bar-protein" class="h-full bg-emerald-400 transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">지방 (목표 <span id="goal-fat">70</span>g)</div>
+              <div class="text-xs font-bold text-sky-400 mt-0.5"><span id="sum-fat">0</span>g</div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+                <div id="bar-fat" class="h-full bg-sky-400 transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diet Form -->
+        <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700/80 space-y-3">
+          <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="utensils" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="diet-form-title">식단 기록 추가</span>
+          </h3>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="selectMealTag('아침')" id="meal-tag-아침" class="meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50">아침</button>
+            <button type="button" onclick="selectMealTag('점심')" id="meal-tag-점심" class="meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-700">점심</button>
+            <button type="button" onclick="selectMealTag('저녁')" id="meal-tag-저녁" class="meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-700">저녁</button>
+            <button type="button" onclick="selectMealTag('운동 전/후')" id="meal-tag-운동 전/후" class="meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-700">운동 전/후</button>
+            <button type="button" onclick="selectMealTag('간식')" id="meal-tag-간식" class="meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-700">간식</button>
+          </div>
+
+          <textarea id="diet-content" rows="3" placeholder="예) 닭가슴살 200g, 현미밥 210g, 계란 2개, 김치" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">칼로리</label>
+              <input type="number" id="diet-kcal" placeholder="0" min="0" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">탄수(g)</label>
+              <input type="number" id="diet-carbs" placeholder="0" min="0" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">단백(g)</label>
+              <input type="number" id="diet-protein" placeholder="0" min="0" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">지방(g)</label>
+              <input type="number" id="diet-fat" placeholder="0" min="0" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" id="diet-save-btn" onclick="saveDietLog()" class="flex-1 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition active:scale-95 flex items-center justify-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> 식단 기록 추가
+            </button>
+            <button type="button" id="diet-cancel-edit-btn" onclick="cancelEditDiet()" class="hidden min-h-[44px] px-4 rounded-xl bg-slate-700 text-slate-200 font-semibold text-xs">
+              취소
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Diet List -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold text-slate-300">선택한 날짜의 식단 목록</h3>
+          <div id="diet-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: 운동법 (부위별 가이드 & 애니메이션)                -->
+      <!-- ========================================================= -->
+      <section id="tab-guide" class="tab-section hidden space-y-4">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterGuidePart('전체')" id="guide-pill-전체" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-emerald-500 text-slate-950">전체</button>
+          <button onclick="filterGuidePart('가슴')" id="guide-pill-가슴" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">가슴</button>
+          <button onclick="filterGuidePart('등')" id="guide-pill-등" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">등</button>
+          <button onclick="filterGuidePart('하체')" id="guide-pill-하체" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">하체</button>
+          <button onclick="filterGuidePart('어깨')" id="guide-pill-어깨" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">어깨</button>
+          <button onclick="filterGuidePart('팔')" id="guide-pill-팔" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">팔</button>
+          <button onclick="filterGuidePart('코어')" id="guide-pill-코어" class="guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">코어</button>
+        </div>
+
+        <div id="guide-cards-list" class="space-y-4"></div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (iOS Safe Area) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 px-2 pt-2 safe-bottom grid grid-cols-4 gap-1">
+      <button onclick="switchTab('routine')" id="nav-routine" class="nav-btn min-h-[48px] flex flex-col items-center justify-center rounded-xl text-emerald-400 transition">
+        <i data-lucide="calendar-check" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">루틴</span>
+      </button>
+      <button onclick="switchTab('workout')" id="nav-workout" class="nav-btn min-h-[48px] flex flex-col items-center justify-center rounded-xl text-slate-400 transition">
+        <i data-lucide="clipboard-list" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-semibold">운동기록</span>
+      </button>
+      <button onclick="switchTab('diet')" id="nav-diet" class="nav-btn min-h-[48px] flex flex-col items-center justify-center rounded-xl text-slate-400 transition">
+        <i data-lucide="flame" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-semibold">식단기록</span>
+      </button>
+      <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn min-h-[48px] flex flex-col items-center justify-center rounded-xl text-slate-400 transition">
+        <i data-lucide="play-square" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-semibold">운동법</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- DATA BACKUP & RESTORE MODAL (iOS OPTIMIZED)               -->
+    <!-- ========================================================= -->
+    <div id="backup-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-slate-900 border-t sm:border border-slate-700 p-5 pb-8 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+            <h3 class="text-base font-bold text-white">데이터 백업 및 복원</h3>
+          </div>
+          <button onclick="closeBackupModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Privacy & Sharing Notice -->
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200 leading-relaxed">
+          🔒 <strong>내 기기 전용 저장:</strong> 모든 운동·식단 기록은 현재 스마트폰 브라우저에만 저장되며, 다른 사람에게 링크를 공유해도 내 기록은 절대 공유되지 않습니다. 기기 변경 전 아래 백업을 이용하세요.
+        </div>
+
+        <!-- Current Data Stats -->
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+            <div class="text-[10px] text-slate-400">저장된 운동기록</div>
+            <div class="text-sm font-black text-white mt-0.5"><span id="stat-workout-count">0</span>건</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+            <div class="text-[10px] text-slate-400">저장된 식단기록</div>
+            <div class="text-sm font-black text-white mt-0.5"><span id="stat-diet-count">0</span>건</div>
+          </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 space-y-2.5">
+          <div class="text-xs font-bold text-white">1. 백업 내보내기 (기기 변경 전)</div>
+          <button onclick="exportBackupJSON()" class="w-full min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i data-lucide="download" class="w-4 h-4"></i> JSON 파일 다운로드 (아이폰 파일 앱 / iCloud)
+          </button>
+          <button onclick="copyBackupText()" class="w-full min-h-[44px] rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i> 백업 텍스트 복사 (메모장·카톡 나에게 보내기용)
+          </button>
+        </div>
+
+        <!-- Restore Section -->
+        <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 space-y-3">
+          <div class="text-xs font-bold text-white">2. 백업 불러오기 (새 기기에서 복원)</div>
+
+          <div>
+            <label class="w-full min-h-[44px] rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition">
+              <i data-lucide="upload" class="w-4 h-4"></i> JSON 백업 파일 선택하기
+              <input type="file" id="restore-file-input" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-[11px] text-slate-400">또는 복사해 둔 백업 텍스트 붙여넣기</label>
+            <textarea id="restore-text-input" rows="3" placeholder='{"workoutLogs":[...], "dietLogs":[...]}' class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500"></textarea>
+            <button onclick="handleRestoreText()" class="w-full min-h-[40px] rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition active:scale-95">
+              붙여넣은 텍스트로 복원하기
+            </button>
+          </div>
+        </div>
+
+        <!-- Danger Zone: Reset All -->
+        <div class="pt-1">
+          <button onclick="confirmResetAllData()" class="w-full min-h-[42px] rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-400 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> 전체 데이터 초기화
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-emerald-500/60 text-xs font-bold text-white shadow-2xl flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">완료되었습니다.</span>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-xs rounded-2xl bg-slate-800 border border-slate-600 p-5 space-y-4 shadow-2xl">
+        <h4 class="text-sm font-bold text-white" id="confirm-title">확인</h4>
+        <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line" id="confirm-desc"></p>
+        <div class="flex gap-2 justify-end">
+          <button onclick="closeConfirmModal()" class="min-h-[40px] px-4 rounded-xl bg-slate-700 text-xs font-semibold text-slate-200">취소</button>
+          <button id="confirm-ok-btn" class="min-h-[40px] px-4 rounded-xl bg-emerald-500 text-xs font-bold text-slate-950">확인</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATIC PROGRAM DATA (4-SPLIT ROUTINE & 14 EXERCISE GUIDES)
+    // =========================================================================
+    const ROUTINE_DATA = {
+      1: {
+        title: "DAY 1: 가슴 & 삼두",
+        subtitle: "상부 가슴 볼륨 확보 + 삼두 장두 신장성 자극",
+        partName: "가슴·삼두",
+        exercises: [
+          { name: "인클라인 덤벨 프레스", sets: "4세트", reps: "6~10회", rir: "RIR 1 (탑세트)", rest: 150, style: "우형재", styleColor: "amber", tip: "1세트 탑세트 중량 도전 후, 10~15% 감량하여 백오프 3세트 진행" },
+          { name: "딥스 (가슴 타겟)", sets: "3세트", reps: "8~12회", rir: "RIR 1", rest: 120, style: "우형재", styleColor: "amber", tip: "상체를 15~20° 숙여 하부 대흉근 최대 신장 후 강하게 밀어 올리기" },
+          { name: "케이블 플라이", sets: "3세트", reps: "12~15회", rir: "RIR 0 (실패)", rest: 90, style: "총총", styleColor: "emerald", tip: "팔꿈치 각도 고정, 가슴 중앙이 완전히 늘어나는 이완 구간 2초 컨트롤" },
+          { name: "케이블 푸시다운", sets: "4세트", reps: "12~15회", rir: "RIR 0 (드롭)", rest: 60, style: "노익스강", styleColor: "rose", tip: "팔꿈치 몸통 고정, 마지막 세트는 드롭세트로 삼두 완전 털어내기" }
+        ]
+      },
+      2: {
+        title: "DAY 2: 등 & 이두",
+        subtitle: "수직 당기기(너비) + 수평 당기기(두께) + 이두 신장성",
+        partName: "등·이두",
+        exercises: [
+          { name: "풀업 / 랫풀다운", sets: "4세트", reps: "6~10회", rir: "RIR 1", rest: 150, style: "우형재", styleColor: "amber", tip: "상부 광배근·대원근 타겟, 가슴을 바에 붙인다는 느낌으로 수직 수축" },
+          { name: "바벨 로우", sets: "4세트", reps: "8~10회", rir: "RIR 1", rest: 150, style: "우형재", styleColor: "amber", tip: "상체 45° 고정, 복압을 잡고 배꼽 방향으로 강하게 당겨 등 두께 확보" },
+          { name: "시티드 케이블 로우", sets: "3세트", reps: "12~15회", rir: "RIR 0~1", rest: 90, style: "총총", styleColor: "emerald", tip: "이완 시 견갑을 앞으로 충분히 열어 광배근·능형근 최대 신장" },
+          { name: "인클라인 덤벨 컬", sets: "4세트", reps: "10~12회", rir: "RIR 0", rest: 60, style: "노익스강", styleColor: "rose", tip: "벤치 45°, 팔꿈치를 몸 뒤쪽에 고정해 이두 장두 최대 이완 후 실패지점" }
+        ]
+      },
+      3: {
+        title: "DAY 3: 하체 (대퇴사두 & 햄스트링)",
+        subtitle: "고중량 스쿼트 + 힙힌지 후면사슬 + 대퇴사두 볼륨",
+        partName: "하체",
+        exercises: [
+          { name: "바벨 스쿼트", sets: "4세트", reps: "5~8회", rir: "RIR 1~2", rest: 180, style: "우형재", styleColor: "amber", tip: "발바닥 3점 지지, 복압 유지 후 풀 스쿼트 깊이로 안정적 점진적 과부하" },
+          { name: "루마니안 데드리프트", sets: "4세트", reps: "8~10회", rir: "RIR 1", rest: 150, style: "총총", styleColor: "emerald", tip: "무릎 각도 고정, 엉덩이를 뒤로 밀며 햄스트링 최대 신장 텐션 유지" },
+          { name: "레그 프레스", sets: "4세트", reps: "10~15회", rir: "RIR 0~1", rest: 120, style: "노익스강", styleColor: "rose", tip: "발을 패드 하단에 두고 무릎이 가슴에 닿을 듯 깊게 내려 사두 고립" }
+        ]
+      },
+      4: {
+        title: "DAY 4: 어깨 & 코어",
+        subtitle: "프레스 중량 + 측면 삼각근 고빈도 볼륨 + 복근",
+        partName: "어깨·코어",
+        exercises: [
+          { name: "오버헤드 프레스", sets: "4세트", reps: "6~10회", rir: "RIR 1", rest: 150, style: "우형재", styleColor: "amber", tip: "전완근 수직 유지, 코어와 둔근에 힘을 주어 허리 과신전 방지" },
+          { name: "사이드 레터럴 레이즈", sets: "5세트", reps: "15~20회", rir: "RIR 0", rest: 60, style: "노익스강", styleColor: "rose", tip: "견갑면(앞쪽 30°)으로 멀리 던지듯 들어 올려 측면 삼각근 펌핑 극대화" },
+          { name: "케이블 크런치", sets: "4세트", reps: "12~15회", rir: "RIR 0~1", rest: 60, style: "총총", styleColor: "emerald", tip: "골반 고정, 흉추를 둥글게 말아 복직근을 강하게 수축" }
+        ]
+      }
+    };
+
+    const SPLIT_SUBPARTS = {
+      "2분할": ["상체", "하체"],
+      "3분할": ["밀기", "당기기", "하체"],
+      "4분할": ["가슴·삼두", "등·이두", "하체", "어깨·코어"]
+    };
+
+    const EXERCISE_GUIDES = [
+      {
+        id: "incline-db-press",
+        name: "인클라인 덤벨 프레스",
+        part: "가슴",
+        target: "상부 대흉근 · 전면 삼각근",
+        animType: "press",
+        setup: "벤치 각도 30° 설정. 견갑을 가볍게 후인·하강해 가슴을 열어줍니다.",
+        cue: "팔꿈치를 몸통 기준 45~60°로 유지하며 쇄골 아래로 2~3초 깊게 이완 후 수직 프레스.",
+        caution: "벤치 각도가 45° 이상이면 어깨 개입이 커집니다. 최상단에서 덤벨을 부딪히지 마세요."
+      },
+      {
+        id: "dips",
+        name: "딥스",
+        part: "가슴",
+        target: "하부 대흉근 · 삼두근",
+        animType: "dip",
+        setup: "평행봉을 잡고 어깨가 으쓱 올라가지 않게 견갑을 아래로 누른 상태에서 상체를 15~20° 숙입니다.",
+        cue: "팔꿈치를 살짝 바깥쪽으로 벌리며 가슴이 늘어나는 지점까지 내려갔다가 강하게 밀어 올립니다.",
+        caution: "어깨 전면이 아프다면 가동범위를 무리하게 깊게 내리지 마세요."
+      },
+      {
+        id: "cable-fly",
+        name: "케이블 플라이",
+        part: "가슴",
+        target: "대흉근 내측 · 최대 이완",
+        animType: "fly",
+        setup: "케이블을 가슴 높이에 맞추고 한 발 앞으로 나가 상체를 안정적으로 고정합니다.",
+        cue: "팔꿈치 각도를 고정한 채 큰 나무를 안듯 모으고, 이완 시 가슴이 최대로 늘어날 때까지 컨트롤.",
+        caution: "중량이 너무 무거우면 프레스 동작으로 변질됩니다."
+      },
+      {
+        id: "pullup-latpulldown",
+        name: "풀업 / 랫풀다운",
+        part: "등",
+        target: "광배근 상부 · 대원근",
+        animType: "pulldown",
+        setup: "어깨너비 1.3~1.5배 오버그립으로 잡고, 당기기 직전 견갑을 아래로 살짝 끌어내립니다.",
+        cue: "팔꿈치를 옆구리 아래로 찍어 내린다는 느낌으로 쇄골 상단까지 당깁니다.",
+        caution: "상체를 과도하게 뒤로 젖혀 반동으로 당기지 마세요."
+      },
+      {
+        id: "barbell-row",
+        name: "바벨 로우",
+        part: "등",
+        target: "등 두께 · 중부 승모근 · 광배근",
+        animType: "row",
+        setup: "힙힌지로 상체를 45° 숙이고 복압을 단단히 잡습니다.",
+        cue: "바벨이 허벅지를 스치듯 배꼽 방향으로 당기며 등 중앙을 강하게 수축합니다.",
+        caution: "허리가 둥글게 말리지 않도록 코어 긴장을 끝까지 유지하세요."
+      },
+      {
+        id: "seated-cable-row",
+        name: "시티드 케이블 로우",
+        part: "등",
+        target: "광배근 하부 · 능형근",
+        animType: "seatedrow",
+        setup: "발판에 발을 단단히 고정하고 무릎을 살짝 굽힌 채 척추를 중립으로 세웁니다.",
+        cue: "배꼽 쪽으로 손잡이를 당겨 수축하고, 이완 시 견갑을 앞으로 충분히 열어줍니다.",
+        caution: "상체를 앞뒤로 크게 흔드는 반동을 줄이세요."
+      },
+      {
+        id: "barbell-squat",
+        name: "바벨 스쿼트",
+        part: "하체",
+        target: "대퇴사두근 · 대둔근 · 코어",
+        animType: "squat",
+        setup: "승모근 상단에 바벨을 얹고 발끝은 15~30° 바깥쪽으로 벌립니다.",
+        cue: "복압을 채운 뒤 무릎과 고관절을 동시에 접어 깊게 앉고, 발바닥 전체로 지면을 밀어 일어납니다.",
+        caution: "무릎이 안쪽으로 모이지 않도록 발끝 방향과 일치시키세요."
+      },
+      {
+        id: "romanian-deadlift",
+        name: "루마니안 데드리프트",
+        part: "하체",
+        target: "햄스트링 · 대둔근",
+        animType: "hinge",
+        setup: "바벨을 허벅지 앞에 두고 무릎을 10~15° 미세하게 굽힌 상태로 고정합니다.",
+        cue: "바벨이 정강이를 스치듯 내려갈 때 엉덩이를 뒤쪽 벽으로 민다는 느낌으로 힙힌지 수행.",
+        caution: "허리를 숙이지 말고 고관절을 접으세요. 햄스트링 최대 텐션 지점에서 바로 올라옵니다."
+      },
+      {
+        id: "leg-press",
+        name: "레그 프레스",
+        part: "하체",
+        target: "대퇴사두근 · 대둔근",
+        animType: "legpress",
+        setup: "등받이와 엉덩이를 패드에 완전히 밀착하고 손잡이를 꽉 잡아 골반이 뜨지 않게 고정합니다.",
+        cue: "무릎을 가슴 쪽으로 깊게 접어 이완한 뒤, 발뒤꿈치와 발바닥 전체로 강하게 밀어냅니다.",
+        caution: "최상단에서 무릎을 완전히 락아웃(과신전)하지 마세요."
+      },
+      {
+        id: "overhead-press",
+        name: "오버헤드 프레스",
+        part: "어깨",
+        target: "전면·측면 삼각근 · 삼두근",
+        animType: "press",
+        setup: "어깨너비보다 살짝 넓게 바벨을 잡고 쇄골 위에 얹습니다. 둔근과 복부에 힘을 줍니다.",
+        cue: "턱을 살짝 당겨 바벨의 수직 경로를 확보하고 머리 위로 밀어 올립니다.",
+        caution: "허리가 과도하게 꺾이지 않도록 엉덩이를 강하게 조이세요."
+      },
+      {
+        id: "side-lateral-raise",
+        name: "사이드 레터럴 레이즈",
+        part: "어깨",
+        target: "측면 삼각근",
+        animType: "latraise",
+        setup: "상체를 10° 살짝 숙이고 덤벨을 앞쪽 30°(견갑면)에 위치시킵니다.",
+        cue: "승모근을 누른 상태에서 덤벨을 위로가 아닌 '양옆 멀리' 던지듯 어깨 높이까지 들어 올립니다.",
+        caution: "어깨가 으쓱 올라가면 승모근 개입이 커집니다."
+      },
+      {
+        id: "incline-db-curl",
+        name: "인클라인 덤벨 컬",
+        part: "팔",
+        target: "이두근 장두 (신장성)",
+        animType: "curl",
+        setup: "벤치를 45°로 세우고 기대어 앉아 팔이 자연스럽게 몸 뒤로 떨어지게 합니다.",
+        cue: "팔꿈치를 몸 뒤쪽에 고정한 채 이두근의 힘으로만 덤벨을 말아 올리고 천천히 이완합니다.",
+        caution: "올릴 때 팔꿈치가 앞으로 크게 딸려 나오지 않게 주의하세요."
+      },
+      {
+        id: "cable-pushdown",
+        name: "케이블 푸시다운",
+        part: "팔",
+        target: "삼두근 외측두·내측두",
+        animType: "pushdown",
+        setup: "상체를 살짝 숙이고 팔꿈치를 옆구리에 단단히 고정합니다.",
+        cue: "팔꿈치가 흔들리지 않게 유지하며 아래로 완전히 펴 삼두근을 강하게 쥐어짭니다.",
+        caution: "상체 체중을 실어 누르지 말고 순수 삼두근 힘으로 미세요."
+      },
+      {
+        id: "cable-crunch",
+        name: "케이블 크런치",
+        part: "코어",
+        target: "복직근 전체",
+        animType: "crunch",
+        setup: "무릎을 꿇고 로프를 귀 옆에 고정한 뒤 골반을 세웁니다.",
+        cue: "고관절을 접는 것이 아니라 갈비뼈와 골반 사이를 좁히듯 척추를 둥글게 말아 수축합니다.",
+        caution: "팔 힘으로 로프를 당기지 마세요."
+      }
+    ];
+
+    function getExerciseSVG(type) {
+      const bg = `
+        <defs>
+          <linearGradient id="muscleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <rect width="180" height="100" rx="12" fill="#0f172a" />
+        <line x1="15" y1="88" x2="165" y2="88" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" />
+      `;
+
+      switch (type) {
+        case "press":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <rect x="45" y="72" width="90" height="8" rx="4" fill="#334155" />
+            <circle cx="90" cy="64" r="10" fill="url(#muscleGrad)" class="anim-muscle" />
+            <g class="anim-press">
+              <line x1="42" y1="45" x2="138" y2="45" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <rect x="34" y="37" width="8" height="16" rx="2" fill="#10b981" />
+              <rect x="138" y="37" width="8" height="16" rx="2" fill="#10b981" />
+              <path d="M72 64 L62 45 M108 64 L118 45" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">ECCENTRIC 2s · PRESS</text>
+          </svg>`;
+        case "dip":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <line x1="50" y1="54" x2="68" y2="54" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+            <line x1="112" y1="54" x2="130" y2="54" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+            <g class="anim-dip">
+              <circle cx="90" cy="28" r="7" fill="#64748b" />
+              <rect x="78" y="38" width="24" height="32" rx="7" fill="url(#muscleGrad)" class="anim-muscle" />
+              <path d="M78 44 L62 54 M102 44 L118 54" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">LEAN FORWARD · LOWER CHEST</text>
+          </svg>`;
+        case "fly":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <ellipse cx="90" cy="52" rx="16" ry="12" fill="url(#muscleGrad)" class="anim-muscle" />
+            <circle cx="90" cy="30" r="7" fill="#64748b" />
+            <g class="anim-fly-l">
+              <line x1="74" y1="48" x2="32" y2="55" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="30" cy="55" r="4" fill="#f59e0b" />
+            </g>
+            <g class="anim-fly-r">
+              <line x1="106" y1="48" x2="148" y2="55" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="150" cy="55" r="4" fill="#f59e0b" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">MAX STRETCH · ARC PATH</text>
+          </svg>`;
+        case "pulldown":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <path d="M72 54 L108 54 L98 82 L82 82 Z" fill="url(#muscleGrad)" class="anim-muscle" />
+            <circle cx="90" cy="44" r="7" fill="#64748b" />
+            <g class="anim-pulldown">
+              <line x1="90" y1="6" x2="90" y2="28" stroke="#64748b" stroke-width="2" />
+              <line x1="48" y1="28" x2="132" y2="28" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="52" cy="28" r="3.5" fill="#10b981" />
+              <circle cx="128" cy="28" r="3.5" fill="#10b981" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">VERTICAL PULL · LAT WIDTH</text>
+          </svg>`;
+        case "row":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <path d="M55 78 L95 45 L112 56 L72 82 Z" fill="url(#muscleGrad)" class="anim-muscle" />
+            <circle cx="118" cy="40" r="7" fill="#64748b" />
+            <g class="anim-row">
+              <line x1="96" y1="54" x2="112" y2="78" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="114" cy="78" r="6" fill="#f59e0b" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">45° HINGE · BACK THICKNESS</text>
+          </svg>`;
+        case "seatedrow":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <rect x="78" y="42" width="16" height="32" rx="6" fill="url(#muscleGrad)" class="anim-muscle" />
+            <circle cx="86" cy="31" r="7" fill="#64748b" />
+            <line x1="20" y1="56" x2="78" y2="56" stroke="#475569" stroke-width="2" stroke-dasharray="3 3" />
+            <g class="anim-seated-row">
+              <line x1="86" y1="52" x2="54" y2="56" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="52" cy="56" r="4.5" fill="#10b981" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">HORIZONTAL PULL · SCAPULA</text>
+          </svg>`;
+        case "squat":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <g class="anim-squat">
+              <line x1="55" y1="24" x2="125" y2="24" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <rect x="49" y="17" width="6" height="14" rx="2" fill="#10b981" />
+              <rect x="125" y="17" width="6" height="14" rx="2" fill="#10b981" />
+              <circle cx="90" cy="20" r="6" fill="#64748b" />
+              <rect x="82" y="28" width="16" height="24" rx="5" fill="#334155" />
+              <path d="M84 52 L74 72 M96 52 L106 72" stroke="url(#muscleGrad)" stroke-width="6" stroke-linecap="round" class="anim-muscle" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">QUAD &amp; GLUTE · FULL DEPTH</text>
+          </svg>`;
+        case "hinge":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <line x1="90" y1="68" x2="86" y2="88" stroke="url(#muscleGrad)" stroke-width="6" stroke-linecap="round" class="anim-muscle" />
+            <g class="anim-hinge">
+              <line x1="90" y1="68" x2="90" y2="32" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+              <circle cx="90" cy="23" r="6" fill="#64748b" />
+              <line x1="90" y1="38" x2="106" y2="62" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+              <circle cx="108" cy="64" r="5" fill="#f59e0b" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">HIP HINGE · HAMSTRING</text>
+          </svg>`;
+        case "legpress":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <line x1="44" y1="68" x2="72" y2="78" stroke="#475569" stroke-width="7" stroke-linecap="round" />
+            <circle cx="40" cy="62" r="6" fill="#64748b" />
+            <g class="anim-legpress">
+              <line x1="72" y1="78" x2="108" y2="44" stroke="url(#muscleGrad)" stroke-width="7" stroke-linecap="round" class="anim-muscle" />
+              <line x1="102" y1="32" x2="122" y2="52" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">DEEP FLEXION · QUAD FOCUS</text>
+          </svg>`;
+        case "latraise":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <circle cx="90" cy="26" r="7" fill="#64748b" />
+            <rect x="78" y="36" width="24" height="36" rx="6" fill="#334155" />
+            <circle cx="76" cy="39" r="5" fill="url(#muscleGrad)" class="anim-muscle" />
+            <circle cx="104" cy="39" r="5" fill="url(#muscleGrad)" class="anim-muscle" />
+            <g class="anim-lat-l">
+              <line x1="76" y1="38" x2="66" y2="70" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="66" cy="72" r="4" fill="#f59e0b" />
+            </g>
+            <g class="anim-lat-r">
+              <line x1="104" y1="38" x2="114" y2="70" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="114" cy="72" r="4" fill="#f59e0b" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">SCAPULAR PLANE · SIDE DELT</text>
+          </svg>`;
+        case "curl":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <line x1="86" y1="24" x2="86" y2="52" stroke="url(#muscleGrad)" stroke-width="7" stroke-linecap="round" class="anim-muscle" />
+            <g class="anim-curl">
+              <line x1="86" y1="52" x2="118" y2="58" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+              <circle cx="120" cy="58" r="5" fill="#10b981" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">LONG HEAD STRETCH · BICEPS</text>
+          </svg>`;
+        case "pushdown":
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <line x1="86" y1="22" x2="86" y2="48" stroke="url(#muscleGrad)" stroke-width="7" stroke-linecap="round" class="anim-muscle" />
+            <g class="anim-pushdown">
+              <line x1="86" y1="48" x2="86" y2="78" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+              <circle cx="86" cy="80" r="5" fill="#f59e0b" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">ELBOW FIXED · TRICEPS</text>
+          </svg>`;
+        default:
+          return `<svg viewBox="0 0 180 100" class="w-full h-28">${bg}
+            <line x1="90" y1="66" x2="120" y2="84" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+            <g class="anim-crunch">
+              <path d="M90 66 Q80 46 86 30" stroke="url(#muscleGrad)" stroke-width="7" fill="none" stroke-linecap="round" class="anim-muscle" />
+              <circle cx="86" cy="22" r="6" fill="#f8fafc" />
+            </g>
+            <text x="12" y="18" fill="#64748b" font-size="8" font-weight="bold">SPINAL FLEXION · ABS</text>
+          </svg>`;
+      }
+    }
+
+    // =========================================================================
+    // 2. LOCALSTORAGE STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEYS = {
+      workouts: "nfl_workoutLogs",
+      diets: "nfl_dietLogs",
+      targets: "nfl_macroTargets",
+      videos: "nfl_customYoutubeUrls"
+    };
+
+    const DEFAULT_TARGETS = { kcal: 2600, carbs: 330, protein: 160, fat: 70 };
+    const todayStr = new Date().toISOString().split("T")[0];
+
+    let workoutLogs = [];
+    let dietLogs = [];
+    let macroTargets = { ...DEFAULT_TARGETS };
+    let customYoutubeUrls = {};
+
+    let currentRoutineDay = 1;
+    let currentLogSplit = "4분할";
+    let currentLogSubPart = "가슴·삼두";
+    let currentHistoryFilter = "전체";
+    let editingWorkoutId = null;
+    let editingDietId = null;
+    let currentMealTag = "아침";
+    let currentGuidePart = "전체";
+
+    function loadAllData() {
+      try {
+        workoutLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.workouts) || "[]");
+        dietLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.diets) || "[]");
+        macroTargets = { ...DEFAULT_TARGETS, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.targets) || "{}") };
+        customYoutubeUrls = JSON.parse(localStorage.getItem(STORAGE_KEYS.videos) || "{}");
+      } catch (e) {
+        workoutLogs = [];
+        dietLogs = [];
+        macroTargets = { ...DEFAULT_TARGETS };
+        customYoutubeUrls = {};
+      }
+    }
+
+    function persistWorkouts() {
+      localStorage.setItem(STORAGE_KEYS.workouts, JSON.stringify(workoutLogs));
+    }
+    function persistDiets() {
+      localStorage.setItem(STORAGE_KEYS.diets, JSON.stringify(dietLogs));
+    }
+    function persistTargets() {
+      localStorage.setItem(STORAGE_KEYS.targets, JSON.stringify(macroTargets));
+    }
+    function persistVideos() {
+      localStorage.setItem(STORAGE_KEYS.videos, JSON.stringify(customYoutubeUrls));
+    }
+
+    // =========================================================================
+    // 3. UI HELPERS (TABS, TOAST, CONFIRM MODAL)
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.remove("text-emerald-400");
+        btn.classList.add("text-slate-400");
+        btn.querySelector("span").classList.remove("font-bold");
+        btn.querySelector("span").classList.add("font-semibold");
+      });
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      activeNav.classList.remove("text-slate-400");
+      activeNav.classList.add("text-emerald-400");
+      activeNav.querySelector("span").classList.add("font-bold");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      lucide.createIcons();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      lucide.createIcons();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    let pendingConfirmCallback = null;
+    function openConfirmModal(title, desc, okText, isDanger, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-desc").textContent = desc;
+      const okBtn = document.getElementById("confirm-ok-btn");
+      okBtn.textContent = okText || "확인";
+      okBtn.className = isDanger
+        ? "min-h-[40px] px-4 rounded-xl bg-rose-500 text-xs font-bold text-white"
+        : "min-h-[40px] px-4 rounded-xl bg-emerald-500 text-xs font-bold text-slate-950";
+      pendingConfirmCallback = onConfirm;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      if (pendingConfirmCallback) pendingConfirmCallback();
+      closeConfirmModal();
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 4. REST TIMER (+15s, -15s, PAUSE, RESET, WEB AUDIO BEEP)
+    // =========================================================================
+    let timerTotal = 90;
+    let timerRemaining = 90;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function toggleTimerDrawer() {
+      document.getElementById("timer-drawer").classList.toggle("hidden");
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerRemaining / 60)).padStart(2, "0");
+      const secs = String(timerRemaining % 60).padStart(2, "0");
+      const formatted = `${mins}:${secs}`;
+      document.getElementById("timer-display").textContent = formatted;
+      document.getElementById("header-timer-mini").textContent = formatted;
+
+      const pct = timerTotal > 0 ? Math.min(100, (timerRemaining / timerTotal) * 100) : 0;
+      document.getElementById("timer-progress").style.width = `${pct}%`;
+
+      const startBtn = document.getElementById("timer-start-btn");
+      const dot = document.getElementById("timer-running-dot");
+      const mini = document.getElementById("header-timer-mini");
+
+      if (timerRunning) {
+        startBtn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i> 일시정지`;
+        startBtn.classList.remove("bg-emerald-500", "hover:bg-emerald-400");
+        startBtn.classList.add("bg-amber-400", "hover:bg-amber-300");
+        dot.classList.remove("hidden");
+        mini.classList.remove("hidden");
+      } else {
+        startBtn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> 시작`;
+        startBtn.classList.remove("bg-amber-400", "hover:bg-amber-300");
+        startBtn.classList.add("bg-emerald-500", "hover:bg-emerald-400");
+        dot.classList.add("hidden");
+        mini.classList.add("hidden");
+      }
+      lucide.createIcons();
+    }
+
+    function playTimerBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [0, 0.22].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.16);
+        });
+      } catch (e) {}
+    }
+
+    function adjustTimer(delta) {
+      timerRemaining = Math.max(0, timerRemaining + delta);
+      if (timerRemaining > timerTotal) timerTotal = timerRemaining;
+      updateTimerUI();
+    }
+
+    function setTimerPreset(seconds) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerTotal = seconds;
+      timerRemaining = seconds;
+      updateTimerUI();
+    }
+
+    function startExerciseRest(seconds) {
+      document.getElementById("timer-drawer").classList.remove("hidden");
+      setTimerPreset(seconds);
+      toggleTimer();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (timerRemaining <= 0) timerRemaining = timerTotal;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          timerRemaining--;
+          if (timerRemaining <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerRemaining = 0;
+            playTimerBeep();
+            showToast("휴식 종료! 다음 세트를 시작하세요.");
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerRemaining = timerTotal;
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 5. DATA BACKUP & RESTORE MODAL LOGIC (iOS OPTIMIZED)
+    // =========================================================================
+    function openBackupModal() {
+      document.getElementById("stat-workout-count").textContent = workoutLogs.length;
+      document.getElementById("stat-diet-count").textContent = dietLogs.length;
+      document.getElementById("restore-text-input").value = "";
+      document.getElementById("backup-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeBackupModal() {
+      document.getElementById("backup-modal").classList.add("hidden");
+    }
+
+    function buildBackupPayload() {
+      return {
+        app: "NATURAL_FIT_LAB",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        workoutLogs,
+        dietLogs,
+        macroTargets,
+        customYoutubeUrls
+      };
+    }
+
+    function exportBackupJSON() {
+      const jsonStr = JSON.stringify(buildBackupPayload(), null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `natural_fit_lab_backup_${todayStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("백업 JSON 파일이 다운로드되었습니다.");
+    }
+
+    function copyBackupText() {
+      const jsonStr = JSON.stringify(buildBackupPayload());
+      const ta = document.createElement("textarea");
+      ta.value = jsonStr;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("백업 텍스트가 클립보드에 복사되었습니다.");
+      } catch (e) {
+        showToast("복사에 실패했습니다. 파일 다운로드를 이용해주세요.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function validateAndConfirmRestore(rawText) {
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch (e) {
+        showToast("올바른 JSON 형식이 아닙니다.");
+        return;
+      }
+
+      if (!parsed || !Array.isArray(parsed.workoutLogs) || !Array.isArray(parsed.dietLogs)) {
+        showToast("NATURAL FIT LAB 백업 데이터가 아닙니다.");
+        return;
+      }
+
+      const wCount = parsed.workoutLogs.length;
+      const dCount = parsed.dietLogs.length;
+      openConfirmModal(
+        "백업 데이터 복원",
+        `운동기록 ${wCount}건, 식단기록 ${dCount}건을 발견했습니다.\n현재 기기의 데이터를 이 백업으로 덮어쓸까요?`,
+        "복원하기",
+        false,
+        () => {
+          workoutLogs = parsed.workoutLogs;
+          dietLogs = parsed.dietLogs;
+          if (parsed.macroTargets && typeof parsed.macroTargets === "object") {
+            macroTargets = { ...DEFAULT_TARGETS, ...parsed.macroTargets };
+          }
+          if (parsed.customYoutubeUrls && typeof parsed.customYoutubeUrls === "object") {
+            customYoutubeUrls = parsed.customYoutubeUrls;
+          }
+          persistWorkouts();
+          persistDiets();
+          persistTargets();
+          persistVideos();
+
+          renderWorkoutHistory();
+          renderDietList();
+          renderGuideCards();
+          closeBackupModal();
+          showToast(`복원 완료! (운동 ${wCount}건, 식단 ${dCount}건)`);
+        }
+      );
+    }
+
+    function handleRestoreFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        validateAndConfirmRestore(e.target.result);
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function handleRestoreText() {
+      const text = document.getElementById("restore-text-input").value.trim();
+      if (!text) {
+        showToast("백업 텍스트를 먼저 붙여넣어주세요.");
+        return;
+      }
+      validateAndConfirmRestore(text);
+    }
+
+    function confirmResetAllData() {
+      openConfirmModal(
+        "전체 데이터 초기화",
+        "저장된 모든 운동기록, 식단기록, 목표치, 저장된 유튜브 링크가 삭제됩니다.\n정말 초기화하시겠습니까?",
+        "전체 삭제",
+        true,
+        () => {
+          workoutLogs = [];
+          dietLogs = [];
+          macroTargets = { ...DEFAULT_TARGETS };
+          customYoutubeUrls = {};
+          persistWorkouts();
+          persistDiets();
+          persistTargets();
+          persistVideos();
+          renderWorkoutHistory();
+          renderDietList();
+          renderGuideCards();
+          closeBackupModal();
+          showToast("모든 데이터가 초기화되었습니다.");
+        }
+      );
+    }
+
+    // =========================================================================
+    // 6. TAB 1: ROUTINE RENDERING
+    // =========================================================================
+    function selectRoutineDay(day) {
+      currentRoutineDay = day;
+      document.querySelectorAll(".day-pill").forEach((el) => {
+        el.className = "day-pill min-h-[52px] px-1 rounded-xl text-center transition active:scale-95 bg-slate-800 text-slate-400 border border-slate-700";
+      });
+      document.getElementById(`day-pill-${day}`).className = "day-pill min-h-[52px] px-1 rounded-xl text-center transition active:scale-95 bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20";
+
+      const data = ROUTINE_DATA[day];
+      document.getElementById("routine-day-title").textContent = data.title;
+      document.getElementById("routine-day-subtitle").textContent = data.subtitle;
+
+      document.getElementById("routine-exercise-list").innerHTML = data.exercises
+        .map((ex, idx) => {
+          const badgeClass =
+            ex.styleColor === "amber"
+              ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+              : ex.styleColor === "emerald"
+              ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+              : "bg-rose-500/15 text-rose-300 border-rose-500/30";
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700/80 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-md bg-slate-900 text-emerald-400 text-[11px] font-black flex items-center justify-center border border-slate-700">${idx + 1}</span>
+                  <h3 class="text-sm font-bold text-white">${ex.name}</h3>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-md border text-[10px] font-bold ${badgeClass}">${ex.style}</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="py-2 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                  <div class="text-[10px] text-slate-400">볼륨</div>
+                  <div class="text-xs font-bold text-white">${ex.sets} × ${ex.reps}</div>
+                </div>
+                <div class="py-2 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                  <div class="text-[10px] text-slate-400">강도</div>
+                  <div class="text-xs font-bold text-emerald-400">${ex.rir}</div>
+                </div>
+                <button onclick="startExerciseRest(${ex.rest})" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-amber-500/30 transition active:scale-95">
+                  <div class="text-[10px] text-slate-400">휴식 (탭)</div>
+                  <div class="text-xs font-bold text-amber-400 flex items-center justify-center gap-0.5">
+                    <i data-lucide="timer" class="w-3 h-3"></i> ${ex.rest}초
+                  </div>
+                </button>
+              </div>
+
+              <p class="text-[11px] text-slate-300 bg-slate-900/60 px-2.5 py-2 rounded-xl border border-slate-700/40 leading-relaxed">
+                💡 ${ex.tip}
+              </p>
+            </div>
+          `;
+        })
+        .join("");
+      lucide.createIcons();
+    }
+
+    function sendRoutineToLog() {
+      const data = ROUTINE_DATA[currentRoutineDay];
+      switchTab("workout");
+      selectLogSplit("4분할");
+      selectLogSubPart(data.partName);
+      loadRoutineTemplateIntoLog();
+      showToast(`${data.partName} 루틴을 운동기록에 불러왔습니다.`);
+    }
+
+    // =========================================================================
+    // 7. TAB 2: WORKOUT LOG
+    // =========================================================================
+    function selectLogSplit(split) {
+      currentLogSplit = split;
+      document.querySelectorAll(".split-btn").forEach((btn) => {
+        btn.className = "split-btn min-h-[42px] rounded-xl text-xs font-bold border transition bg-slate-900 text-slate-400 border-slate-700";
+      });
+      document.getElementById(`split-btn-${split}`).className = "split-btn min-h-[42px] rounded-xl text-xs font-bold border transition bg-emerald-500/20 text-emerald-400 border-emerald-500/50";
+
+      currentLogSubPart = SPLIT_SUBPARTS[split][0];
+      renderSubPartPills();
+    }
+
+    function renderSubPartPills() {
+      document.getElementById("subpart-pills").innerHTML = SPLIT_SUBPARTS[currentLogSplit]
+        .map((p) => {
+          const isActive = p === currentLogSubPart;
+          return `<button type="button" onclick="selectLogSubPart('${p}')" class="min-h-[36px] px-3 rounded-lg text-[11px] font-semibold border transition ${
+            isActive ? "bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold" : "bg-slate-900 text-slate-400 border-slate-700"
+          }">${p}</button>`;
+        })
+        .join("");
+    }
+
+    function selectLogSubPart(part) {
+      currentLogSubPart = part;
+      renderSubPartPills();
+    }
+
+    function loadRoutineTemplateIntoLog() {
+      let text = `[${currentLogSplit} - ${currentLogSubPart}]\n`;
+      const matchedDay = Object.values(ROUTINE_DATA).find((d) => d.partName === currentLogSubPart);
+      if (matchedDay) {
+        matchedDay.exercises.forEach((ex, i) => {
+          text += `${i + 1}. ${ex.name} (${ex.sets} x ${ex.reps}, ${ex.rir})\n   - \n`;
+        });
+      } else {
+        text += `1. 메인 컴파운드 (탑세트/백오프)\n   - \n2. 보조 고립 (최대 이완)\n   - \n3. 마무리 고강도 (RIR 0)\n   - \n`;
+      }
+      document.getElementById("workout-content").value = text.trim();
+    }
+
+    function saveWorkoutLog() {
+      const date = document.getElementById("workout-date").value || todayStr;
+      const content = document.getElementById("workout-content").value.trim();
+      if (!content) {
+        showToast("운동 내용을 입력해주세요.");
+        return;
+      }
+
+      if (editingWorkoutId) {
+        const idx = workoutLogs.findIndex((w) => w.id === editingWorkoutId);
+        if (idx > -1) {
+          workoutLogs[idx] = { ...workoutLogs[idx], date, split: currentLogSplit, subPart: currentLogSubPart, content };
+        }
+        showToast("운동 기록이 수정되었습니다.");
+      } else {
+        workoutLogs.unshift({
+          id: "w_" + Date.now(),
+          date,
+          split: currentLogSplit,
+          subPart: currentLogSubPart,
+          content,
+          createdAt: Date.now()
+        });
+        showToast("운동 기록이 저장되었습니다.");
+      }
+
+      workoutLogs.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+      persistWorkouts();
+      cancelEditWorkout();
+      renderWorkoutHistory();
+    }
+
+    function editWorkoutLog(id) {
+      const item = workoutLogs.find((w) => w.id === id);
+      if (!item) return;
+      editingWorkoutId = id;
+      document.getElementById("workout-form-title").textContent = "운동 기록 수정 중";
+      document.getElementById("workout-date").value = item.date;
+      selectLogSplit(item.split);
+      selectLogSubPart(item.subPart);
+      document.getElementById("workout-content").value = item.content;
+      document.getElementById("workout-save-btn").innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> 수정 완료`;
+      document.getElementById("workout-cancel-edit-btn").classList.remove("hidden");
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEditWorkout() {
+      editingWorkoutId = null;
+      document.getElementById("workout-form-title").textContent = "새 운동 기록 작성";
+      document.getElementById("workout-content").value = "";
+      document.getElementById("workout-save-btn").innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> 기록 저장하기`;
+      document.getElementById("workout-cancel-edit-btn").classList.add("hidden");
+      lucide.createIcons();
+    }
+
+    function deleteWorkoutLog(id) {
+      openConfirmModal("운동 기록 삭제", "이 운동 기록을 삭제하시겠습니까?", "삭제", true, () => {
+        workoutLogs = workoutLogs.filter((w) => w.id !== id);
+        persistWorkouts();
+        renderWorkoutHistory();
+        showToast("운동 기록이 삭제되었습니다.");
+      });
+    }
+
+    function filterWorkoutHistory(filter) {
+      currentHistoryFilter = filter;
+      document.querySelectorAll(".hist-filter-btn").forEach((btn) => {
+        btn.className = "hist-filter-btn px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-400";
+      });
+      document.getElementById(`hist-filter-${filter}`).className = "hist-filter-btn px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-emerald-500 text-slate-950";
+      renderWorkoutHistory();
+    }
+
+    function renderWorkoutHistory() {
+      const container = document.getElementById("workout-history-list");
+      const filtered = currentHistoryFilter === "전체" ? workoutLogs : workoutLogs.filter((w) => w.split === currentHistoryFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center rounded-2xl bg-slate-800/50 border border-dashed border-slate-700 text-xs text-slate-400">저장된 운동 기록이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (w) => `
+          <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">${escapeHtml(w.split)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-[10px] font-bold">${escapeHtml(w.subPart)}</span>
+                <span class="text-[11px] text-slate-400 ml-1">${escapeHtml(w.date)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editWorkoutLog('${w.id}')" class="p-2 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-emerald-400" aria-label="수정">
+                  <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteWorkoutLog('${w.id}')" class="p-2 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-rose-400" aria-label="삭제">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <pre class="text-xs text-slate-200 font-sans whitespace-pre-wrap leading-relaxed bg-slate-900/70 p-2.5 rounded-xl border border-slate-700/50">${escapeHtml(w.content)}</pre>
+          </div>
+        `
+        )
+        .join("");
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: DIET LOG & EDITABLE MACRO TARGETS
+    // =========================================================================
+    function toggleMacroEdit() {
+      const panel = document.getElementById("macro-edit-panel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        document.getElementById("target-kcal-input").value = macroTargets.kcal;
+        document.getElementById("target-carbs-input").value = macroTargets.carbs;
+        document.getElementById("target-protein-input").value = macroTargets.protein;
+        document.getElementById("target-fat-input").value = macroTargets.fat;
+      }
+    }
+
+    function saveMacroTargets() {
+      macroTargets = {
+        kcal: Math.max(500, Number(document.getElementById("target-kcal-input").value) || 2600),
+        carbs: Math.max(10, Number(document.getElementById("target-carbs-input").value) || 330),
+        protein: Math.max(10, Number(document.getElementById("target-protein-input").value) || 160),
+        fat: Math.max(10, Number(document.getElementById("target-fat-input").value) || 70)
+      };
+      persistTargets();
+      toggleMacroEdit();
+      renderDietList();
+      showToast("일일 목표 섭취량이 저장되었습니다.");
+    }
+
+    function selectMealTag(tag) {
+      currentMealTag = tag;
+      document.querySelectorAll(".meal-tag-btn").forEach((btn) => {
+        btn.className = "meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-700";
+      });
+      document.getElementById(`meal-tag-${tag}`).className = "meal-tag-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50";
+    }
+
+    function saveDietLog() {
+      const date = document.getElementById("diet-date").value || todayStr;
+      const content = document.getElementById("diet-content").value.trim();
+      if (!content) {
+        showToast("식단 내용을 입력해주세요.");
+        return;
+      }
+
+      const payload = {
+        date,
+        mealTag: currentMealTag,
+        content,
+        kcal: Number(document.getElementById("diet-kcal").value) || 0,
+        carbs: Number(document.getElementById("diet-carbs").value) || 0,
+        protein: Number(document.getElementById("diet-protein").value) || 0,
+        fat: Number(document.getElementById("diet-fat").value) || 0
+      };
+
+      if (editingDietId) {
+        const idx = dietLogs.findIndex((d) => d.id === editingDietId);
+        if (idx > -1) dietLogs[idx] = { ...dietLogs[idx], ...payload };
+        showToast("식단 기록이 수정되었습니다.");
+      } else {
+        dietLogs.unshift({ id: "d_" + Date.now(), ...payload, createdAt: Date.now() });
+        showToast("식단이 저장되었습니다.");
+      }
+
+      persistDiets();
+      cancelEditDiet();
+      renderDietList();
+    }
+
+    function editDietLog(id) {
+      const item = dietLogs.find((d) => d.id === id);
+      if (!item) return;
+      editingDietId = id;
+      document.getElementById("diet-form-title").textContent = "식단 기록 수정 중";
+      document.getElementById("diet-date").value = item.date;
+      selectMealTag(item.mealTag);
+      document.getElementById("diet-content").value = item.content;
+      document.getElementById("diet-kcal").value = item.kcal || "";
+      document.getElementById("diet-carbs").value = item.carbs || "";
+      document.getElementById("diet-protein").value = item.protein || "";
+      document.getElementById("diet-fat").value = item.fat || "";
+      document.getElementById("diet-save-btn").innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> 수정 완료`;
+      document.getElementById("diet-cancel-edit-btn").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function cancelEditDiet() {
+      editingDietId = null;
+      document.getElementById("diet-form-title").textContent = "식단 기록 추가";
+      document.getElementById("diet-content").value = "";
+      document.getElementById("diet-kcal").value = "";
+      document.getElementById("diet-carbs").value = "";
+      document.getElementById("diet-protein").value = "";
+      document.getElementById("diet-fat").value = "";
+      document.getElementById("diet-save-btn").innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i> 식단 기록 추가`;
+      document.getElementById("diet-cancel-edit-btn").classList.add("hidden");
+      lucide.createIcons();
+    }
+
+    function deleteDietLog(id) {
+      openConfirmModal("식단 삭제", "이 식단 기록을 삭제하시겠습니까?", "삭제", true, () => {
+        dietLogs = dietLogs.filter((d) => d.id !== id);
+        persistDiets();
+        renderDietList();
+        showToast("식단이 삭제되었습니다.");
+      });
+    }
+
+    function renderDietList() {
+      const selectedDate = document.getElementById("diet-date").value || todayStr;
+      const daily = dietLogs.filter((d) => d.date === selectedDate);
+
+      const totals = daily.reduce(
+        (acc, cur) => {
+          acc.kcal += cur.kcal || 0;
+          acc.carbs += cur.carbs || 0;
+          acc.protein += cur.protein || 0;
+          acc.fat += cur.fat || 0;
+          return acc;
+        },
+        { kcal: 0, carbs: 0, protein: 0, fat: 0 }
+      );
+
+      document.getElementById("goal-kcal").textContent = macroTargets.kcal.toLocaleString();
+      document.getElementById("goal-carbs").textContent = macroTargets.carbs;
+      document.getElementById("goal-protein").textContent = macroTargets.protein;
+      document.getElementById("goal-fat").textContent = macroTargets.fat;
+
+      document.getElementById("sum-kcal").textContent = totals.kcal.toLocaleString();
+      document.getElementById("sum-carbs").textContent = totals.carbs;
+      document.getElementById("sum-protein").textContent = totals.protein;
+      document.getElementById("sum-fat").textContent = totals.fat;
+
+      document.getElementById("bar-kcal").style.width = `${Math.min(100, (totals.kcal / macroTargets.kcal) * 100)}%`;
+      document.getElementById("bar-carbs").style.width = `${Math.min(100, (totals.carbs / macroTargets.carbs) * 100)}%`;
+      document.getElementById("bar-protein").style.width = `${Math.min(100, (totals.protein / macroTargets.protein) * 100)}%`;
+      document.getElementById("bar-fat").style.width = `${Math.min(100, (totals.fat / macroTargets.fat) * 100)}%`;
+
+      const container = document.getElementById("diet-list");
+      if (daily.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center rounded-2xl bg-slate-800/50 border border-dashed border-slate-700 text-xs text-slate-400">${selectedDate}에 기록된 식단이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = daily
+        .map(
+          (d) => `
+          <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-[10px] font-bold">${escapeHtml(d.mealTag)}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="editDietLog('${d.id}')" class="p-1.5 text-slate-400 hover:text-emerald-400" aria-label="수정">
+                  <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteDietLog('${d.id}')" class="p-1.5 text-slate-400 hover:text-rose-400" aria-label="삭제">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(d.content)}</p>
+            ${
+              d.kcal || d.carbs || d.protein || d.fat
+                ? `<div class="flex flex-wrap gap-2.5 pt-1 text-[10px] text-slate-400">
+                    <span class="text-white font-bold">${d.kcal} kcal</span>
+                    <span>탄 ${d.carbs}g</span>
+                    <span>단 ${d.protein}g</span>
+                    <span>지 ${d.fat}g</span>
+                  </div>`
+                : ""
+            }
+          </div>
+        `
+        )
+        .join("");
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. TAB 4: EXERCISE GUIDE & YOUTUBE EMBED
+    // =========================================================================
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function filterGuidePart(part) {
+      currentGuidePart = part;
+      document.querySelectorAll(".guide-pill").forEach((el) => {
+        el.className = "guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700";
+      });
+      document.getElementById(`guide-pill-${part}`).className = "guide-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-emerald-500 text-slate-950";
+      renderGuideCards();
+    }
+
+    function saveExerciseVideo(exerciseId) {
+      const url = document.getElementById(`video-input-${exerciseId}`).value.trim();
+      if (!url) {
+        delete customYoutubeUrls[exerciseId];
+        persistVideos();
+        renderGuideCards();
+        showToast("저장된 영상 링크가 제거되었습니다.");
+        return;
+      }
+      if (!extractYouTubeId(url)) {
+        showToast("올바른 유튜브 링크(youtube.com 또는 youtu.be)를 입력해주세요.");
+        return;
+      }
+      customYoutubeUrls[exerciseId] = url;
+      persistVideos();
+      renderGuideCards();
+      showToast("참고 영상이 저장되었습니다.");
+    }
+
+    function renderGuideCards() {
+      const list = currentGuidePart === "전체" ? EXERCISE_GUIDES : EXERCISE_GUIDES.filter((g) => g.part === currentGuidePart);
+      document.getElementById("guide-cards-list").innerHTML = list
+        .map((ex) => {
+          const savedUrl = customYoutubeUrls[ex.id] || "";
+          const ytId = extractYouTubeId(savedUrl);
+          const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + " 우형재 총총 노익스강")}`;
+
+          return `
+            <div class="rounded-2xl bg-slate-800 border border-slate-700/80 overflow-hidden shadow-lg">
+              <div class="px-4 pt-3.5 pb-2">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">${ex.part}</span>
+                <h3 class="text-sm font-bold text-white mt-1">${ex.name}</h3>
+                <p class="text-[11px] text-slate-400">${ex.target}</p>
+              </div>
+
+              <div class="px-4 py-2">
+                <div class="rounded-xl overflow-hidden border border-slate-700/70">
+                  ${getExerciseSVG(ex.animType)}
+                </div>
+              </div>
+
+              <div class="px-4 py-2.5 space-y-2 text-xs">
+                <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-700/50">
+                  <span class="text-emerald-400 font-bold">셋업:</span>
+                  <span class="text-slate-300 leading-relaxed"> ${ex.setup}</span>
+                </div>
+                <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-700/50">
+                  <span class="text-amber-400 font-bold">핵심 큐잉:</span>
+                  <span class="text-slate-300 leading-relaxed"> ${ex.cue}</span>
+                </div>
+                <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-700/50">
+                  <span class="text-rose-400 font-bold">주의사항:</span>
+                  <span class="text-slate-300 leading-relaxed"> ${ex.caution}</span>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4 pt-1 space-y-2.5">
+                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="youtube" class="w-4 h-4 text-rose-500"></i>
+                  우형재·총총·노익스강 폼 영상 검색
+                </a>
+
+                <div class="flex gap-1.5">
+                  <input id="video-input-${ex.id}" type="url" value="${escapeHtml(savedUrl)}" placeholder="내 참고 유튜브 URL 붙여넣기" class="flex-1 min-h-[40px] rounded-xl bg-slate-900 border border-slate-700 px-3 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                  <button onclick="saveExerciseVideo('${ex.id}')" class="min-h-[40px] px-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 text-[11px] font-bold shrink-0">저장</button>
+                </div>
+
+                ${
+                  ytId
+                    ? `<div class="aspect-video rounded-xl overflow-hidden border border-slate-700 bg-black">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="${ex.name}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                      </div>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAllData();
+      document.getElementById("workout-date").value = todayStr;
+      document.getElementById("diet-date").value = todayStr;
+
+      selectRoutineDay(1);
+      selectLogSplit("4분할");
+      renderWorkoutHistory();
+      renderDietList();
+      renderGuideCards();
+      updateTimerUI();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

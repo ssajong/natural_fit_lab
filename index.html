@@ -41,7 +41,7 @@
   }
   button, input, select, textarea {
     font-family: inherit;
-    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    font-size: 16px;
     color: var(--text);
     outline: none;
   }
@@ -95,6 +95,29 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Creator Search Buttons */
+  .yt-btn-row {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .yt-creator-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .yt-woo { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.45); }
+  .yt-chong { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .yt-noex { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+
   /* Timer Bar */
   .timer-bar {
     margin-top: 8px;
@@ -152,6 +175,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
   }
   .seg-group {
     display: flex;
@@ -261,16 +285,89 @@
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px 12px;
+    padding: 9px 10px;
     color: var(--text);
   }
   .textarea {
-    min-height: 140px;
+    min-height: 90px;
     resize: vertical;
     line-height: 1.5;
   }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+  /* Structured Workout Row */
+  .w-row-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .w-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .w-row-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .w-row-del {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--danger);
+    padding: 2px 6px;
+  }
+  .w-metrics {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 0.9fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .w-metrics .field { margin-bottom: 0; }
+  .w-metrics .input, .w-metrics .select {
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  /* Saved Log Structured List */
+  .saved-ex-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .saved-ex-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .saved-ex-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .saved-ex-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .saved-ex-stat {
+    font-size: 12px;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+  .saved-ex-memo {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
 
   /* Progress Bars */
   .macro-row { margin-bottom: 8px; }
@@ -305,7 +402,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-size: 12px;
     color: var(--muted);
   }
@@ -321,28 +418,44 @@
     padding: 4px 8px;
   }
 
-  /* Guide SVG Animation */
-  .svg-box {
-    background: #0b0d11;
+  /* Guide Canvas Animation Box */
+  .anim-wrap {
+    position: relative;
+    background: #0b0e14;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    height: 130px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 8px 0 10px;
+  }
+  .anim-canvas {
+    display: block;
+    width: 100%;
+    height: 170px;
+  }
+  .anim-ctrl-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin: 8px 0;
-    overflow: hidden;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: rgba(24, 28, 35, 0.9);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
   }
-  @keyframes pressMove { 0%,100% { transform: translateY(14px); } 50% { transform: translateY(-14px); } }
-  @keyframes pullMove { 0%,100% { transform: translateY(-12px); } 50% { transform: translateY(14px); } }
-  @keyframes squatMove { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(18px); } }
-  @keyframes hingeMove { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(28deg); } }
-  @keyframes raiseMove { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-38deg); } }
-  .anim-press { animation: pressMove 2.2s ease-in-out infinite; }
-  .anim-pull { animation: pullMove 2.2s ease-in-out infinite; }
-  .anim-squat { animation: squatMove 2.4s ease-in-out infinite; }
-  .anim-hinge { transform-origin: 100px 75px; animation: hingeMove 2.4s ease-in-out infinite; }
-  .anim-raise { transform-origin: 100px 45px; animation: raiseMove 2.2s ease-in-out infinite; }
+  .anim-speed-btn {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .anim-speed-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
 
   /* Bottom Navigation Banner */
   .bottom-nav {
@@ -447,12 +560,12 @@
     <div id="routineContent"></div>
   </section>
 
-  <!-- TAB 2: WORKOUT LOG -->
+  <!-- TAB 2: WORKOUT LOG (STRUCTURED) -->
   <section id="tab-workout" class="tab-panel">
     <div class="card">
       <div class="section-title">
         <span>운동 기록 작성</span>
-        <button type="button" class="btn-sm primary" id="loadTemplateBtn">템플릿 불러오기</button>
+        <button type="button" class="btn-sm primary" id="loadTemplateBtn">루틴 종목 불러오기</button>
       </div>
       <div class="grid-2">
         <div class="field">
@@ -472,11 +585,11 @@
         <label>세부 부위</label>
         <select id="wPart" class="select"></select>
       </div>
-      <div class="field">
-        <label>자유 형식 기록 (중량 / 횟수 / RIR / 컨디션)</label>
-        <textarea id="wText" class="textarea" placeholder="예) 인클라인 덤벨 프레스 28kg 8회 x 3세트 (RIR 1)"></textarea>
-      </div>
-      <button type="button" class="full-btn" id="saveWorkoutBtn">운동 기록 저장</button>
+
+      <div id="wRowsContainer"></div>
+
+      <button type="button" class="full-btn gray" id="addExerciseRowBtn">+ 운동 종목 추가</button>
+      <button type="button" class="full-btn" id="saveWorkoutBtn" style="margin-top:8px;">운동 기록 저장</button>
     </div>
 
     <div class="card">
@@ -522,7 +635,14 @@
   <!-- TAB 4: EXERCISE GUIDE -->
   <section id="tab-guide" class="tab-panel">
     <div class="card">
-      <div class="section-title"><span>부위별 운동법 & 애니메이션</span></div>
+      <div class="section-title">
+        <span>부위별 운동법 & 실시간 애니메이션</span>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="anim-speed-btn" id="speedSlowBtn">0.5x</button>
+          <button type="button" class="anim-speed-btn active" id="speedNormBtn">1.0x</button>
+          <button type="button" class="anim-speed-btn" id="animPauseBtn">일시정지</button>
+        </div>
+      </div>
       <div class="seg-group" id="guideFilterBtns">
         <button type="button" class="seg-btn active" data-cat="전체">전체</button>
         <button type="button" class="seg-btn" data-cat="가슴">가슴</button>
@@ -693,20 +813,28 @@
     ]
   };
 
+  const ALL_EXERCISES = (() => {
+    const set = new Set();
+    Object.values(ROUTINES).forEach(days => {
+      days.forEach(d => d.items.forEach(it => set.add(it.name)));
+    });
+    return Array.from(set);
+  })();
+
   const GUIDES = [
-    { id: "g1", cat: "가슴", name: "인클라인 스미스 프레스", anim: "press", setup: "벤치 30도, 바가 쇄골 아래 3~5cm에 내려오도록 세팅.", cue: "견갑 하강·후인 고정, 팔꿈치 45도 유지하며 흉근 늘려주기.", warn: "어깨가 앞으로 말리거나 팔꿈치가 90도로 벌어지지 않게 주의.", q: "인클라인 스미스 프레스 우형재 총총" },
-    { id: "g2", cat: "가슴", name: "플랫 덤벨 프레스", anim: "press", setup: "발바닥 지면 고정, 자연스러운 흉추 아치 형성.", cue: "덤벨이 가슴 옆까지 깊게 내려가 최대 이완 후 아치형으로 밀기.", warn: "바닥에서 튕기듯 반동 주지 않기.", q: "덤벨 프레스 총총 노익스강" },
-    { id: "g3", cat: "가슴", name: "펙덱 플라이", anim: "press", setup: "손잡이가 가슴 중앙 높이에 오도록 시트 조절.", cue: "팔꿈치를 살짝 굽힌 채 가슴 근육으로 안아주는 느낌.", warn: "어깨 전면이 앞으로 빠지지 않도록 가슴을 열어 유지.", q: "펙덱 플라이 총총" },
-    { id: "g4", cat: "등", name: "랫 풀다운", anim: "pull", setup: "무릎 패드 밀착, 어깨너비 1.3~1.5배 그립.", cue: "팔꿈치를 옆구리 아래로 수직으로 꽂아 광배근 수축.", warn: "상체를 과하게 뒤로 젖혀 로우처럼 당기지 않기.", q: "랫풀다운 우형재 총총" },
-    { id: "g5", cat: "등", name: "체스트 서포티드 로우", anim: "pull", setup: "패드에 명치를 밀착, 가슴이 떨어지지 않게 고정.", cue: "견갑을 충분히 빼며 이완한 뒤 등 중앙으로 강하게 당김.", warn: "승모근 상부가 으쓱 올라가지 않게 주의.", q: "체스트 서포티드 로우 노익스강" },
-    { id: "g6", cat: "등", name: "원암 덤벨 로우", anim: "pull", setup: "한 손과 무릎을 벤치에 지지, 척추 중립 유지.", cue: "수직이 아닌 골반 방향으로 호를 그리며 당겨 광배 하부 타격.", warn: "몸통을 과도하게 비틀어 반동 쓰지 않기.", q: "원암 덤벨 로우 총총" },
-    { id: "g7", cat: "하체", name: "핵스쿼트 / 레그프레스", anim: "squat", setup: "발을 발판 중앙~하단에 두고 허리·엉덩이를 패드에 완전 밀착.", cue: "무릎을 발끝 방향으로 깊게 굽혀 대퇴사두 최대 신장.", warn: "최하단에서 엉덩이가 패드에서 말려 뜨지 않게 주의.", q: "핵스쿼트 레그프레스 우형재" },
-    { id: "g8", cat: "하체", name: "루마니안 데드리프트 (RDL)", anim: "hinge", setup: "발 골반 너비, 무릎 10~15도 살짝 굽혀 고정.", cue: "엉덩이를 뒤로 밀며 바벨이 정강이를 스치듯 내려가 햄스트링 신장.", warn: "허리가 둥글게 말리기 직전까지만 내려가기.", q: "루마니안 데드리프트 총총" },
-    { id: "g9", cat: "하체", name: "레그 익스텐션 / 컬", anim: "squat", setup: "무릎 관절 축을 머신 회전축과 일치시키기.", cue: "최대 수축·이완 구간에서 1초 컨트롤하며 텐션 유지.", warn: "반동으로 차올리지 않기.", q: "레그 익스텐션 레그 컬 노익스강" },
-    { id: "g10", cat: "어깨", name: "스미스 오버헤드 프레스", anim: "press", setup: "벤치 75~80도, 바가 턱~쇄골 앞으로 내려오게 세팅.", cue: "전완을 지면과 수직 유지하며 전면 삼각근으로 밀어 올림.", warn: "허리가 과하게 꺾이지 않도록 복압 유지.", q: "오버헤드 프레스 우형재" },
-    { id: "g11", cat: "어깨", name: "덤벨 / 케이블 사레레", anim: "raise", setup: "상체를 살짝 앞으로 숙이고 견갑 하강.", cue: "옆이 아닌 앞쪽 30도(견갑면)로 멀리 던지듯 들어 올림.", warn: "승모근으로 끌어올리지 않도록 팔꿈치 높이 어깨선 제한.", q: "사이드 레터럴 레이즈 총총" },
-    { id: "g12", cat: "팔/코어", name: "오버헤드 익스텐션 & 인클라인 컬", anim: "raise", setup: "팔꿈치를 몸통 기준 고정해 장두 최대 신장 각도 확보.", cue: "이완 구간을 천천히 버티며 신장성 자극 극대화.", warn: "팔꿈치가 앞뒤로 크게 흔들리지 않게 고정.", q: "삼두 이두 운동 총총" },
-    { id: "g13", cat: "팔/코어", name: "행잉 레그 레이즈", anim: "pull", setup: "철봉에 매달려 반동 멈춘 상태에서 시작.", cue: "다리만 들지 말고 골반을 가슴 쪽으로 말아 올리기.", warn: "허리 반동으로 흔들리지 않기.", q: "행잉 레그 레이즈 복근" }
+    { id: "g1", cat: "가슴", name: "인클라인 스미스 프레스", target: "대흉근 상부", setup: "벤치 30도, 바가 쇄골 아래 3~5cm에 내려오도록 세팅.", cue: "견갑 하강·후인 고정, 팔꿈치 45도 유지하며 흉근 늘려주기.", warn: "어깨가 앞으로 말리거나 팔꿈치가 90도로 벌어지지 않게 주의.", q: "인클라인 프레스" },
+    { id: "g2", cat: "가슴", name: "플랫 덤벨 프레스", target: "대흉근 전체", setup: "발바닥 지면 고정, 자연스러운 흉추 아치 형성.", cue: "덤벨이 가슴 옆까지 깊게 내려가 최대 이완 후 아치형으로 밀기.", warn: "바닥에서 튕기듯 반동 주지 않기.", q: "덤벨 프레스" },
+    { id: "g3", cat: "가슴", name: "펙덱 플라이", target: "대흉근 내측·전체", setup: "손잡이가 가슴 중앙 높이에 오도록 시트 조절.", cue: "팔꿈치를 살짝 굽힌 채 가슴 근육으로 안아주는 느낌.", warn: "어깨 전면이 앞으로 빠지지 않도록 가슴을 열어 유지.", q: "펙덱 플라이" },
+    { id: "g4", cat: "등", name: "랫 풀다운", target: "광배근 (너비)", setup: "무릎 패드 밀착, 어깨너비 1.3~1.5배 그립.", cue: "팔꿈치를 옆구리 아래로 수직으로 꽂아 광배근 수축.", warn: "상체를 과하게 뒤로 젖혀 로우처럼 당기지 않기.", q: "랫풀다운" },
+    { id: "g5", cat: "등", name: "체스트 서포티드 로우", target: "승모·능형근 (두께)", setup: "패드에 명치를 밀착, 가슴이 떨어지지 않게 고정.", cue: "견갑을 충분히 빼며 이완한 뒤 등 중앙으로 강하게 당김.", warn: "승모근 상부가 으쓱 올라가지 않게 주의.", q: "체스트 서포티드 로우" },
+    { id: "g6", cat: "등", name: "원암 덤벨 로우", target: "광배근 하부", setup: "한 손과 무릎을 벤치에 지지, 척추 중립 유지.", cue: "수직이 아닌 골반 방향으로 호를 그리며 당겨 광배 하부 타격.", warn: "몸통을 과도하게 비틀어 반동 쓰지 않기.", q: "원암 덤벨 로우" },
+    { id: "g7", cat: "하체", name: "핵스쿼트 / 레그프레스", target: "대퇴사두근", setup: "발을 발판 중앙~하단에 두고 허리·엉덩이를 패드에 완전 밀착.", cue: "무릎을 발끝 방향으로 깊게 굽혀 대퇴사두 최대 신장.", warn: "최하단에서 엉덩이가 패드에서 말려 뜨지 않게 주의.", q: "핵스쿼트" },
+    { id: "g8", cat: "하체", name: "루마니안 데드리프트 (RDL)", target: "햄스트링·둔근", setup: "발 골반 너비, 무릎 10~15도 살짝 굽혀 고정.", cue: "엉덩이를 뒤로 밀며 바벨이 정강이를 스치듯 내려가 햄스트링 신장.", warn: "허리가 둥글게 말리기 직전까지만 내려가기.", q: "루마니안 데드리프트" },
+    { id: "g9", cat: "하체", name: "레그 익스텐션 / 컬", target: "대퇴직근·슬굴곡근", setup: "무릎 관절 축을 머신 회전축과 일치시키기.", cue: "최대 수축·이완 구간에서 1초 컨트롤하며 텐션 유지.", warn: "반동으로 차올리지 않기.", q: "레그 익스텐션" },
+    { id: "g10", cat: "어깨", name: "스미스 오버헤드 프레스", target: "전면 삼각근", setup: "벤치 75~80도, 바가 턱~쇄골 앞으로 내려오게 세팅.", cue: "전완을 지면과 수직 유지하며 전면 삼각근으로 밀어 올림.", warn: "허리가 과하게 꺾이지 않도록 복압 유지.", q: "오버헤드 프레스" },
+    { id: "g11", cat: "어깨", name: "덤벨 / 케이블 사레레", target: "측면 삼각근", setup: "상체를 살짝 앞으로 숙이고 견갑 하강.", cue: "옆이 아닌 앞쪽 30도(견갑면)로 멀리 던지듯 들어 올림.", warn: "승모근으로 끌어올리지 않도록 팔꿈치 높이 어깨선 제한.", q: "사이드 레터럴 레이즈" },
+    { id: "g12", cat: "팔/코어", name: "오버헤드 익스텐션 & 인클라인 컬", target: "삼두 장두·이두 장두", setup: "팔꿈치를 몸통 기준 고정해 장두 최대 신장 각도 확보.", cue: "이완 구간을 천천히 버티며 신장성 자극 극대화.", warn: "팔꿈치가 앞뒤로 크게 흔들리지 않게 고정.", q: "삼두 이두" },
+    { id: "g13", cat: "팔/코어", name: "행잉 레그 레이즈", target: "복직근 하부·코어", setup: "철봉에 매달려 반동 멈춘 상태에서 시작.", cue: "다리만 들지 말고 골반을 가슴 쪽으로 말아 올리기.", warn: "허리 반동으로 흔들리지 않기.", q: "복근 운동" }
   ];
 
   // --- STORAGE ---
@@ -741,6 +869,7 @@
   }
 
   // --- TAB NAVIGATION ---
+  let activeTab = "routine";
   const navBtns = document.querySelectorAll("#bottomNav .nav-btn");
   const panels = {
     routine: document.getElementById("tab-routine"),
@@ -749,9 +878,14 @@
     guide: document.getElementById("tab-guide")
   };
   function switchTab(tabName) {
+    activeTab = tabName;
     navBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
     Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === tabName));
     window.scrollTo(0, 0);
+    if (tabName === "guide") {
+      initGuideCanvases();
+      startAnimLoop();
+    }
   }
   navBtns.forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -846,49 +980,149 @@
       wSplit.value = curSplit;
       populateWorkoutParts();
       wPart.selectedIndex = curDayIdx;
-      wText.value = buildTemplate(curSplit, curDayIdx);
+      loadRoutineIntoRows(curSplit, curDayIdx);
       switchTab("workout");
     });
   }
   splitBtns.forEach(b => b.addEventListener("click", () => { curSplit = b.dataset.split; curDayIdx = 0; renderRoutine(); }));
   renderRoutine();
 
-  // --- WORKOUT LOG TAB ---
+  // --- WORKOUT LOG TAB (STRUCTURED) ---
   const wDate = document.getElementById("wDate");
   const wSplit = document.getElementById("wSplit");
   const wPart = document.getElementById("wPart");
-  const wText = document.getElementById("wText");
+  const wRowsContainer = document.getElementById("wRowsContainer");
   const workoutList = document.getElementById("workoutList");
   wDate.value = todayStr();
+
+  let draftRows = [];
 
   function populateWorkoutParts() {
     const days = ROUTINES[wSplit.value];
     wPart.innerHTML = days.map((d, i) => `<option value="${i}">${d.day} - ${d.title}</option>`).join("");
   }
-  function buildTemplate(split, idx) {
-    const d = ROUTINES[split][idx] || ROUTINES[split][0];
-    return d.items.map(it => `- ${it.name} (${it.sets})\n  1세트: kg x 회 / 2세트: kg x 회`).join("\n");
-  }
-  wSplit.addEventListener("change", populateWorkoutParts);
-  populateWorkoutParts();
 
-  document.getElementById("loadTemplateBtn").addEventListener("click", () => {
-    wText.value = buildTemplate(wSplit.value, Number(wPart.value));
+  function getExerciseOptionsHtml(selectedName) {
+    const split = wSplit.value;
+    const partIdx = Number(wPart.value) || 0;
+    const curDay = (ROUTINES[split] && ROUTINES[split][partIdx]) ? ROUTINES[split][partIdx] : null;
+    const dayNames = curDay ? curDay.items.map(it => it.name) : [];
+    const otherNames = ALL_EXERCISES.filter(n => !dayNames.includes(n));
+
+    let html = "";
+    if (dayNames.length) {
+      html += `<optgroup label="현재 선택 부위 루틴">`;
+      dayNames.forEach(n => {
+        html += `<option value="${escapeHtml(n)}" ${n === selectedName ? "selected" : ""}>${escapeHtml(n)}</option>`;
+      });
+      html += `</optgroup>`;
+    }
+    if (otherNames.length) {
+      html += `<optgroup label="기타 전체 루틴 종목">`;
+      otherNames.forEach(n => {
+        html += `<option value="${escapeHtml(n)}" ${n === selectedName ? "selected" : ""}>${escapeHtml(n)}</option>`;
+      });
+      html += `</optgroup>`;
+    }
+    return html;
+  }
+
+  function getSetsOptionsHtml(selectedSet) {
+    let html = "";
+    for (let i = 1; i <= 10; i++) {
+      html += `<option value="${i}" ${Number(selectedSet) === i ? "selected" : ""}>${i}세트</option>`;
+    }
+    return html;
+  }
+
+  function renderDraftRows() {
+    if (!draftRows.length) {
+      draftRows.push({ name: ALL_EXERCISES[0], weight: "", reps: "", sets: 3, rir: "", memo: "" });
+    }
+    wRowsContainer.innerHTML = draftRows.map((row, idx) => `
+      <div class="w-row-card" data-idx="${idx}">
+        <div class="w-row-head">
+          <span class="w-row-num">운동 #${idx + 1}</span>
+          ${draftRows.length > 1 ? `<button type="button" class="w-row-del" data-idx="${idx}">삭제</button>` : ""}
+        </div>
+        <div class="field" style="margin-bottom:6px;">
+          <label>운동 종목 (루틴 선택)</label>
+          <select class="select r-name" data-idx="${idx}">
+            ${getExerciseOptionsHtml(row.name)}
+          </select>
+        </div>
+        <div class="w-metrics">
+          <div class="field">
+            <label>중량(kg)</label>
+            <input type="number" step="0.5" inputmode="decimal" class="input r-weight" data-idx="${idx}" value="${escapeHtml(row.weight)}" placeholder="kg">
+          </div>
+          <div class="field">
+            <label>반복수</label>
+            <input type="number" inputmode="numeric" class="input r-reps" data-idx="${idx}" value="${escapeHtml(row.reps)}" placeholder="회">
+          </div>
+          <div class="field">
+            <label>세트</label>
+            <select class="select r-sets" data-idx="${idx}">
+              ${getSetsOptionsHtml(row.sets)}
+            </select>
+          </div>
+          <div class="field">
+            <label>RIR</label>
+            <input type="number" min="0" max="10" inputmode="numeric" class="input r-rir" data-idx="${idx}" value="${escapeHtml(row.rir)}" placeholder="0~5">
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;margin-bottom:0;">
+          <label>운동 메모</label>
+          <input type="text" class="input r-memo" data-idx="${idx}" value="${escapeHtml(row.memo)}" placeholder="자세, 자극, 다음 목표 중량 등 메모">
+        </div>
+      </div>
+    `).join("");
+
+    wRowsContainer.querySelectorAll(".r-name").forEach(el => el.addEventListener("change", () => { draftRows[Number(el.dataset.idx)].name = el.value; }));
+    wRowsContainer.querySelectorAll(".r-weight").forEach(el => el.addEventListener("input", () => { draftRows[Number(el.dataset.idx)].weight = el.value; }));
+    wRowsContainer.querySelectorAll(".r-reps").forEach(el => el.addEventListener("input", () => { draftRows[Number(el.dataset.idx)].reps = el.value; }));
+    wRowsContainer.querySelectorAll(".r-sets").forEach(el => el.addEventListener("change", () => { draftRows[Number(el.dataset.idx)].sets = Number(el.value); }));
+    wRowsContainer.querySelectorAll(".r-rir").forEach(el => el.addEventListener("input", () => { draftRows[Number(el.dataset.idx)].rir = el.value; }));
+    wRowsContainer.querySelectorAll(".r-memo").forEach(el => el.addEventListener("input", () => { draftRows[Number(el.dataset.idx)].memo = el.value; }));
+    wRowsContainer.querySelectorAll(".w-row-del").forEach(el => el.addEventListener("click", () => { draftRows.splice(Number(el.dataset.idx), 1); renderDraftRows(); }));
+  }
+
+  function loadRoutineIntoRows(split, idx) {
+    const d = ROUTINES[split][idx] || ROUTINES[split][0];
+    draftRows = d.items.map(it => ({ name: it.name, weight: "", reps: "", sets: 3, rir: "", memo: "" }));
+    renderDraftRows();
+  }
+
+  wSplit.addEventListener("change", () => { populateWorkoutParts(); renderDraftRows(); });
+  wPart.addEventListener("change", () => { renderDraftRows(); });
+
+  populateWorkoutParts();
+  loadRoutineIntoRows(wSplit.value, 0);
+
+  document.getElementById("loadTemplateBtn").addEventListener("click", () => loadRoutineIntoRows(wSplit.value, Number(wPart.value)));
+  document.getElementById("addExerciseRowBtn").addEventListener("click", () => {
+    const split = wSplit.value;
+    const partIdx = Number(wPart.value) || 0;
+    const firstEx = (ROUTINES[split] && ROUTINES[split][partIdx] && ROUTINES[split][partIdx].items[0])
+      ? ROUTINES[split][partIdx].items[0].name : ALL_EXERCISES[0];
+    draftRows.push({ name: firstEx, weight: "", reps: "", sets: 3, rir: "", memo: "" });
+    renderDraftRows();
   });
 
   document.getElementById("saveWorkoutBtn").addEventListener("click", () => {
-    const text = wText.value.trim();
-    if (!text) { alert("운동 내용을 입력해 주세요."); return; }
+    const validEntries = draftRows.filter(r => r.name && (r.weight !== "" || r.reps !== "" || r.memo.trim() !== ""));
+    if (!validEntries.length) { alert("최소 1개 이상 운동의 중량, 반복수 또는 메모를 입력해 주세요."); return; }
     state.workouts.unshift({
       id: Date.now(),
       date: wDate.value || todayStr(),
       split: wSplit.value + "분할",
       part: wPart.options[wPart.selectedIndex].text,
-      text
+      entries: validEntries.map(r => ({ name: r.name, weight: r.weight, reps: r.reps, sets: r.sets, rir: r.rir, memo: r.memo.trim() }))
     });
     saveState();
-    wText.value = "";
+    loadRoutineIntoRows(wSplit.value, Number(wPart.value));
     renderWorkouts();
+    alert("운동 기록이 저장되었습니다.");
   });
 
   function renderWorkouts() {
@@ -896,15 +1130,39 @@
       workoutList.innerHTML = `<div style="font-size:13px;color:var(--muted);">저장된 운동 기록이 없습니다.</div>`;
       return;
     }
-    workoutList.innerHTML = state.workouts.map(w => `
-      <div class="log-card">
-        <div class="log-head">
-          <span><strong>${w.date}</strong> · ${w.split} (${w.part})</span>
-          <button type="button" class="del-btn" data-id="${w.id}">삭제</button>
+    workoutList.innerHTML = state.workouts.map(w => {
+      let bodyHtml = "";
+      if (Array.isArray(w.entries) && w.entries.length) {
+        bodyHtml = `<div class="saved-ex-list">` + w.entries.map(e => {
+          const stats = [];
+          if (e.weight !== "" && e.weight !== undefined) stats.push(`${e.weight}kg`);
+          if (e.reps !== "" && e.reps !== undefined) stats.push(`${e.reps}회`);
+          if (e.sets) stats.push(`${e.sets}세트`);
+          if (e.rir !== "" && e.rir !== undefined) stats.push(`RIR ${e.rir}`);
+          return `
+            <div class="saved-ex-item">
+              <div class="saved-ex-top">
+                <span class="saved-ex-name">${escapeHtml(e.name)}</span>
+                <span class="saved-ex-stat">${escapeHtml(stats.join(" · "))}</span>
+              </div>
+              ${e.memo ? `<div class="saved-ex-memo">📝 ${escapeHtml(e.memo)}</div>` : ""}
+            </div>
+          `;
+        }).join("") + `</div>`;
+      } else {
+        bodyHtml = `<div class="log-body">${escapeHtml(w.text || "")}</div>`;
+      }
+      return `
+        <div class="log-card">
+          <div class="log-head">
+            <span><strong>${w.date}</strong> · ${w.split} (${w.part})</span>
+            <button type="button" class="del-btn" data-id="${w.id}">삭제</button>
+          </div>
+          ${bodyHtml}
         </div>
-        <div class="log-body">${escapeHtml(w.text)}</div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
+
     workoutList.querySelectorAll(".del-btn").forEach(b => {
       b.addEventListener("click", () => {
         state.workouts = state.workouts.filter(x => x.id !== Number(b.dataset.id));
@@ -1023,71 +1281,44 @@
     renderDiet();
   });
 
-  // --- GUIDE TAB ---
+  // --- GUIDE TAB WITH REALTIME CANVAS KINEMATIC ANIMATIONS ---
   let curCat = "전체";
+  let animSpeed = 1.0;
+  let animPaused = false;
+  let animTime = 0;
+  let lastFrameTs = 0;
+  let animRafId = null;
+  let activeCanvases = [];
+
   const guideBtns = document.querySelectorAll("#guideFilterBtns .seg-btn");
   const guideList = document.getElementById("guideList");
+  const speedSlowBtn = document.getElementById("speedSlowBtn");
+  const speedNormBtn = document.getElementById("speedNormBtn");
+  const animPauseBtn = document.getElementById("animPauseBtn");
 
-  function svgFor(type) {
-    if (type === "press") {
-      return `<svg width="200" height="110" viewBox="0 0 200 110">
-        <rect x="45" y="78" width="110" height="8" rx="4" fill="#334155"/>
-        <circle cx="100" cy="64" r="10" fill="#64748b"/>
-        <g class="anim-press">
-          <line x1="55" y1="45" x2="145" y2="45" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
-          <rect x="46" y="34" width="8" height="22" rx="2" fill="#60a5fa"/>
-          <rect x="146" y="34" width="8" height="22" rx="2" fill="#60a5fa"/>
-        </g>
-      </svg>`;
-    }
-    if (type === "pull") {
-      return `<svg width="200" height="110" viewBox="0 0 200 110">
-        <circle cx="100" cy="68" r="10" fill="#64748b"/>
-        <rect x="88" y="80" width="24" height="22" rx="6" fill="#475569"/>
-        <g class="anim-pull">
-          <line x1="50" y1="28" x2="150" y2="28" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-          <line x1="100" y1="0" x2="100" y2="28" stroke="#34d399" stroke-width="2"/>
-        </g>
-      </svg>`;
-    }
-    if (type === "squat") {
-      return `<svg width="200" height="110" viewBox="0 0 200 110">
-        <line x1="40" y1="98" x2="160" y2="98" stroke="#334155" stroke-width="4"/>
-        <g class="anim-squat">
-          <circle cx="100" cy="24" r="9" fill="#64748b"/>
-          <line x1="100" y1="33" x2="100" y2="62" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-          <line x1="70" y1="34" x2="130" y2="34" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
-          <line x1="100" y1="62" x2="84" y2="82" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-          <line x1="100" y1="62" x2="116" y2="82" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
-        </g>
-      </svg>`;
-    }
-    if (type === "hinge") {
-      return `<svg width="200" height="110" viewBox="0 0 200 110">
-        <line x1="40" y1="98" x2="160" y2="98" stroke="#334155" stroke-width="4"/>
-        <line x1="100" y1="75" x2="96" y2="96" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
-        <g class="anim-hinge">
-          <line x1="100" y1="75" x2="100" y2="38" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="100" cy="28" r="8" fill="#34d399"/>
-          <line x1="100" y1="45" x2="116" y2="75" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="116" cy="78" r="6" fill="#3b82f6"/>
-        </g>
-      </svg>`;
-    }
-    return `<svg width="200" height="110" viewBox="0 0 200 110">
-      <circle cx="100" cy="30" r="9" fill="#64748b"/>
-      <rect x="90" y="42" width="20" height="36" rx="6" fill="#475569"/>
-      <g class="anim-raise">
-        <line x1="100" y1="46" x2="142" y2="62" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="145" cy="63" r="5" fill="#fbbf24"/>
-      </g>
-    </svg>`;
-  }
+  speedSlowBtn.addEventListener("click", () => {
+    animSpeed = 0.45;
+    speedSlowBtn.classList.add("active");
+    speedNormBtn.classList.remove("active");
+  });
+  speedNormBtn.addEventListener("click", () => {
+    animSpeed = 1.0;
+    speedNormBtn.classList.add("active");
+    speedSlowBtn.classList.remove("active");
+  });
+  animPauseBtn.addEventListener("click", () => {
+    animPaused = !animPaused;
+    animPauseBtn.textContent = animPaused ? "재생" : "일시정지";
+    animPauseBtn.classList.toggle("active", animPaused);
+  });
 
   function extractYtId(url) {
     if (!url) return null;
     const m = url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : null;
+  }
+  function ytSearchUrl(creator, exercise) {
+    return "https://www.youtube.com/results?search_query=" + encodeURIComponent(creator + " " + exercise);
   }
 
   function renderGuides() {
@@ -1102,14 +1333,22 @@
             <span>${g.name}</span>
             <span class="badge b-woo">${g.cat}</span>
           </div>
-          <div class="svg-box">${svgFor(g.anim)}</div>
+          <div class="anim-wrap">
+            <canvas class="anim-canvas" data-gid="${g.id}" width="320" height="170"></canvas>
+            <div class="anim-ctrl-bar">
+              <span>타겟: <strong style="color:#f87171;">${g.target}</strong></span>
+              <span class="phase-lbl" data-gid="${g.id}" style="color:#6ee7b7;font-weight:700;">이완 ↔ 수축</span>
+            </div>
+          </div>
           <div class="ex-tip" style="border-top:none;padding-top:0;">
             <div><strong>셋업:</strong> ${g.setup}</div>
             <div style="margin-top:4px;"><strong>큐잉:</strong> ${g.cue}</div>
             <div style="margin-top:4px;color:#fca5a5;"><strong>주의:</strong> ${g.warn}</div>
           </div>
-          <div style="margin-top:8px;display:flex;gap:6px;">
-            <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.q)}" target="_blank" rel="noopener" class="btn-sm primary" style="text-decoration:none;">유튜브 폼 검색</a>
+          <div class="yt-btn-row">
+            <a href="${ytSearchUrl('내추럴 우형재', g.q)}" target="_blank" rel="noopener" class="yt-creator-btn yt-woo">▶ 우형재</a>
+            <a href="${ytSearchUrl('총총', g.q)}" target="_blank" rel="noopener" class="yt-creator-btn yt-chong">▶ 총총</a>
+            <a href="${ytSearchUrl('노익스강', g.q)}" target="_blank" rel="noopener" class="yt-creator-btn yt-noex">▶ 노익스강</a>
           </div>
           <div style="margin-top:8px;display:flex;gap:6px;">
             <input type="url" class="input yt-input" data-id="${g.id}" value="${escapeHtml(savedUrl)}" placeholder="내 참고 유튜브 링크 저장" style="padding:7px 10px;font-size:14px;">
@@ -1129,8 +1368,452 @@
         renderGuides();
       });
     });
+
+    initGuideCanvases();
   }
-  guideBtns.forEach(b => b.addEventListener("click", () => { curCat = b.dataset.cat; renderGuides(); }));
+
+  function initGuideCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    activeCanvases = [];
+    guideList.querySelectorAll("canvas.anim-canvas").forEach(cv => {
+      const rect = cv.getBoundingClientRect();
+      const w = Math.max(280, Math.round(rect.width || 320));
+      const h = 170;
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const lbl = guideList.querySelector(`.phase-lbl[data-gid="${cv.dataset.gid}"]`);
+      activeCanvases.push({ gid: cv.dataset.gid, ctx, w, h, lbl });
+    });
+  }
+
+  // Smooth exercise tempo wave: 0 (stretched/start) -> 1 (contracted/peak) -> 0
+  // Returns { p: 0..1, phaseText, isContracting }
+  function getCycle(t, period) {
+    const u = (t % period) / period; // 0..1
+    let p, phaseText, isContracting;
+    if (u < 0.42) {
+      // Eccentric / stretch (slow controlled)
+      const k = u / 0.42;
+      p = 0.5 + 0.5 * Math.cos(Math.PI * k); // 1 -> 0
+      phaseText = "이완 (천천히 신장)";
+      isContracting = false;
+    } else if (u < 0.55) {
+      // Stretch pause
+      p = 0;
+      phaseText = "최대 이완 (컨트롤)";
+      isContracting = false;
+    } else if (u < 0.88) {
+      // Concentric / contraction (explosive)
+      const k = (u - 0.55) / 0.33;
+      p = 0.5 - 0.5 * Math.cos(Math.PI * k); // 0 -> 1
+      phaseText = "수축 (힘차게 밀기/당기기)";
+      isContracting = true;
+    } else {
+      // Peak pause
+      p = 1;
+      phaseText = "최대 수축 (1초 정지)";
+      isContracting = true;
+    }
+    return { p, phaseText, isContracting };
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function drawLine(ctx, x1, y1, x2, y2, color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+  function drawDot(ctx, x, y, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  function drawGlow(ctx, x, y, r, intensity) {
+    const alpha = 0.25 + 0.55 * intensity;
+    const grad = ctx.createRadialGradient(x, y, 2, x, y, r);
+    grad.addColorStop(0, `rgba(239, 68, 68, ${alpha})`);
+    grad.addColorStop(1, "rgba(239, 68, 68, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  function drawGridBg(ctx, w, h) {
+    ctx.fillStyle = "#0b0e14";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+    ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 20; y < h; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    // Floor
+    drawLine(ctx, 16, h - 18, w - 16, h - 18, "#334155", 2);
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, color) {
+    drawLine(ctx, x1, y1, x2, y2, color, 2);
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 7 * Math.cos(ang - 0.5), y2 - 7 * Math.sin(ang - 0.5));
+    ctx.lineTo(x2 - 7 * Math.cos(ang + 0.5), y2 - 7 * Math.sin(ang + 0.5));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawExerciseFrame(item, t) {
+    const { gid, ctx, w, h, lbl } = item;
+    const cx = w / 2;
+    const { p, phaseText, isContracting } = getCycle(t, 3.2);
+    if (lbl) {
+      lbl.textContent = phaseText;
+      lbl.style.color = isContracting ? "#60a5fa" : "#6ee7b7";
+    }
+
+    drawGridBg(ctx, w, h);
+    const BODY = "#cbd5e1";
+    const LIMB = "#94a3b8";
+    const EQUIP = "#475569";
+    const BAR = "#3b82f6";
+    const PLATE = "#60a5fa";
+
+    if (gid === "g1") {
+      // Incline Smith Press (Side view)
+      // Smith vertical rails
+      drawLine(ctx, cx + 8, 12, cx + 8, h - 18, "#334155", 3);
+      // 30-deg Incline bench
+      drawLine(ctx, cx - 55, h - 55, cx + 10, h - 28, EQUIP, 8);
+      drawLine(ctx, cx + 10, h - 28, cx + 45, h - 28, EQUIP, 8);
+      drawLine(ctx, cx - 40, h - 46, cx - 40, h - 18, EQUIP, 4);
+      drawLine(ctx, cx + 32, h - 28, cx + 32, h - 18, EQUIP, 4);
+      // Torso & Head on incline
+      const hipX = cx + 12, hipY = h - 36;
+      const shX = cx - 22, shY = h - 56;
+      drawLine(ctx, hipX, hipY, cx + 46, h - 36, LIMB, 6); // thigh
+      drawLine(ctx, cx + 46, h - 36, cx + 52, h - 18, LIMB, 5); // shin
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 8); // torso
+      drawDot(ctx, shX - 15, shY - 10, 9, BODY); // head
+      // Target chest glow
+      drawGlow(ctx, shX + 8, shY - 2, 22, p);
+      // Bar vertical path
+      const barX = cx + 8;
+      const barY = lerp(shY - 14, shY - 58, p);
+      const elbX = lerp(shX + 4, (shX + barX) / 2 + 2, p);
+      const elbY = lerp(shY + 14, (shY + barY) / 2 + 4, p);
+      drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+      drawLine(ctx, elbX, elbY, barX, barY, BODY, 5);
+      // Barbell plate
+      drawDot(ctx, barX, barY, 13, "rgba(59,130,246,0.28)");
+      drawDot(ctx, barX, barY, 9, BAR);
+      drawDot(ctx, barX, barY, 3, "#fff");
+      drawArrow(ctx, cx + 32, isContracting ? barY + 18 : barY - 18, cx + 32, barY, isContracting ? "#60a5fa" : "#6ee7b7");
+    }
+    else if (gid === "g2") {
+      // Flat Dumbbell Press (Front/Head-on view)
+      drawLine(ctx, cx - 26, h - 42, cx + 26, h - 42, EQUIP, 10);
+      drawLine(ctx, cx, h - 38, cx, h - 18, EQUIP, 6);
+      // Shoulders & torso
+      drawDot(ctx, cx, h - 56, 10, BODY); // head
+      drawLine(ctx, cx - 24, h - 48, cx + 24, h - 48, BODY, 9);
+      drawGlow(ctx, cx, h - 48, 28, p);
+      // Arms arc inward at top, deep stretch at bottom
+      const handXOff = lerp(52, 18, p);
+      const handY = lerp(h - 46, h - 104, p);
+      const elbXOff = lerp(54, 24, p);
+      const elbY = lerp(h - 26, h - 74, p);
+      [-1, 1].forEach(s => {
+        drawLine(ctx, cx + s * 22, h - 48, cx + s * elbXOff, elbY, BODY, 6);
+        drawLine(ctx, cx + s * elbXOff, elbY, cx + s * handXOff, handY, BODY, 5);
+        // Dumbbell
+        drawLine(ctx, cx + s * (handXOff - 10), handY, cx + s * (handXOff + 10), handY, BAR, 5);
+        drawDot(ctx, cx + s * (handXOff - 10), handY, 5, PLATE);
+        drawDot(ctx, cx + s * (handXOff + 10), handY, 5, PLATE);
+      });
+    }
+    else if (gid === "g3") {
+      // Pec Deck Fly (Top-down view)
+      ctx.fillStyle = "rgba(148,163,184,0.6)";
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText("위에서 본 시점 (TOP VIEW)", 12, 18);
+      // Back pad
+      drawLine(ctx, cx - 22, h - 45, cx + 22, h - 45, EQUIP, 10);
+      drawDot(ctx, cx, h - 58, 11, BODY); // head top
+      drawLine(ctx, cx - 26, h - 56, cx + 26, h - 56, BODY, 10); // shoulders
+      drawGlow(ctx, cx, h - 68, 28, p);
+      const ang = lerp(0.05, 1.38, p); // radians inward
+      [-1, 1].forEach(s => {
+        const shX = cx + s * 26, shY = h - 56;
+        const elbX = shX + s * Math.cos(ang * 0.72) * 34;
+        const elbY = shY - Math.sin(ang * 0.72) * 34;
+        const handX = cx + s * lerp(58, 10, p);
+        const handY = h - 56 - lerp(12, 62, p);
+        drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+        drawLine(ctx, elbX, elbY, handX, handY, BODY, 5);
+        drawDot(ctx, handX, handY, 6, BAR);
+      });
+    }
+    else if (gid === "g4") {
+      // Lat Pulldown (Front view)
+      // Overhead pulley
+      drawLine(ctx, cx - 70, 14, cx + 70, 14, EQUIP, 4);
+      drawDot(ctx, cx, 18, 6, EQUIP);
+      // Seat & thigh pad
+      drawLine(ctx, cx - 20, h - 34, cx + 20, h - 34, EQUIP, 6);
+      drawLine(ctx, cx, h - 34, cx, h - 18, EQUIP, 5);
+      // Body
+      drawLine(ctx, cx, h - 38, cx, h - 82, BODY, 12); // torso
+      drawDot(ctx, cx, h - 94, 9, BODY); // head
+      drawGlow(ctx, cx - 14, h - 64, 20, p);
+      drawGlow(ctx, cx + 14, h - 64, 20, p);
+      // Bar & Cable
+      const barY = lerp(34, h - 80, p);
+      drawLine(ctx, cx, 18, cx, barY, "#64748b", 2);
+      drawLine(ctx, cx - 54, barY, cx + 54, barY, BAR, 5);
+      [-1, 1].forEach(s => {
+        const shX = cx + s * 16, shY = h - 80;
+        const handX = cx + s * 44, handY = barY;
+        const elbX = lerp(cx + s * 36, cx + s * 28, p);
+        const elbY = lerp(h - 104, h - 54, p);
+        drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+        drawLine(ctx, elbX, elbY, handX, handY, BODY, 5);
+        drawDot(ctx, handX, handY, 4, PLATE);
+      });
+    }
+    else if (gid === "g5") {
+      // Chest Supported Row (Side view)
+      // Incline chest pad
+      drawLine(ctx, cx - 10, h - 22, cx + 22, h - 82, EQUIP, 9);
+      drawLine(ctx, cx - 35, h - 42, cx - 10, h - 42, EQUIP, 6); // seat
+      // Body leaning forward on pad
+      const hipX = cx - 26, hipY = h - 48;
+      const shX = cx + 6, shY = h - 80;
+      drawLine(ctx, hipX, hipY, cx - 16, h - 18, LIMB, 6);
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 9);
+      drawDot(ctx, shX + 12, shY - 12, 9, BODY);
+      drawGlow(ctx, shX - 10, shY + 6, 22, p);
+      // Handle moving back
+      const handX = lerp(cx + 58, cx - 2, p);
+      const handY = lerp(h - 58, h - 56, p);
+      const elbX = lerp(cx + 32, cx - 20, p);
+      const elbY = lerp(h - 66, h - 72, p);
+      drawLine(ctx, cx + 72, h - 58, handX, handY, "#64748b", 2); // cable/arm
+      drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+      drawLine(ctx, elbX, elbY, handX, handY, BODY, 5);
+      drawDot(ctx, handX, handY, 6, BAR);
+    }
+    else if (gid === "g6") {
+      // One-Arm Dumbbell Row (Side view)
+      // Bench
+      drawLine(ctx, cx - 50, h - 46, cx + 48, h - 46, EQUIP, 8);
+      drawLine(ctx, cx - 40, h - 46, cx - 40, h - 18, EQUIP, 4);
+      drawLine(ctx, cx + 38, h - 46, cx + 38, h - 18, EQUIP, 4);
+      // Body horizontal
+      const hipX = cx - 34, hipY = h - 78;
+      const shX = cx + 26, shY = h - 84;
+      drawLine(ctx, hipX, hipY, cx - 28, h - 48, LIMB, 6); // knee on bench
+      drawLine(ctx, hipX, hipY, cx - 52, h - 18, LIMB, 5); // standing leg
+      drawLine(ctx, shX, shY, cx + 34, h - 48, LIMB, 5); // support arm
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 9);
+      drawDot(ctx, shX + 14, shY - 2, 9, BODY);
+      drawGlow(ctx, cx - 4, h - 78, 24, p);
+      // Rowing arm arcs toward hip (not straight up)
+      const handX = lerp(shX + 6, hipX + 14, p);
+      const handY = lerp(h - 28, hipY + 12, p);
+      const elbX = lerp(shX + 2, hipX + 6, p);
+      const elbY = lerp(h - 56, hipY - 12, p);
+      drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+      drawLine(ctx, elbX, elbY, handX, handY, BODY, 5);
+      // Dumbbell
+      drawLine(ctx, handX - 9, handY, handX + 9, handY, BAR, 5);
+      drawDot(ctx, handX - 9, handY, 5, PLATE);
+      drawDot(ctx, handX + 9, handY, 5, PLATE);
+    }
+    else if (gid === "g7") {
+      // Hack Squat / Leg Press (45 deg sled)
+      drawLine(ctx, cx - 64, h - 18, cx + 28, 22, EQUIP, 5); // 45-deg rail
+      drawLine(ctx, cx - 72, h - 18, cx - 52, h - 42, EQUIP, 8); // footplate
+      const slide = lerp(0, 44, p); // 0=deep squat, 1=extended
+      const hipX = cx - 24 + slide * 0.72;
+      const hipY = h - 48 - slide * 0.68;
+      const shX = hipX + 28, shY = hipY - 28;
+      const footX = cx - 60, footY = h - 30;
+      const kneeX = lerp(cx - 56, cx - 26, p);
+      const kneeY = lerp(h - 74, h - 54, p);
+      // Back pad
+      drawLine(ctx, hipX + 6, hipY + 6, shX + 6, shY + 6, "#3b82f6", 7);
+      // Legs & torso
+      drawLine(ctx, footX, footY, kneeX, kneeY, BODY, 6);
+      drawLine(ctx, kneeX, kneeY, hipX, hipY, BODY, 7);
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 9);
+      drawDot(ctx, shX + 10, shY - 10, 9, BODY);
+      drawGlow(ctx, (kneeX + hipX) / 2, (kneeY + hipY) / 2, 24, 1 - p * 0.3);
+    }
+    else if (gid === "g8") {
+      // Romanian Deadlift (RDL) (Side view)
+      const footX = cx, footY = h - 20;
+      const kneeX = cx + 4, kneeY = h - 56;
+      const hipX = lerp(cx - 28, cx - 2, p);
+      const hipY = lerp(h - 84, h - 92, p);
+      const ang = lerp(1.22, 0.08, p); // torso angle from vertical
+      const shX = hipX + Math.sin(ang) * 44;
+      const shY = hipY - Math.cos(ang) * 44;
+      drawLine(ctx, footX, footY, kneeX, kneeY, BODY, 6);
+      drawLine(ctx, kneeX, kneeY, hipX, hipY, BODY, 7);
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 9);
+      drawDot(ctx, shX + Math.sin(ang) * 12, shY - Math.cos(ang) * 12, 9, BODY);
+      // Hamstring/glute glow (max stretch at bottom)
+      drawGlow(ctx, (hipX + kneeX) / 2 - 4, (hipY + kneeY) / 2, 24, 1 - p * 0.4);
+      // Arms hanging vertically with barbell close to shins
+      const barX = lerp(cx + 12, cx + 10, p);
+      const barY = lerp(h - 46, h - 82, p);
+      drawLine(ctx, shX, shY, barX, barY, BODY, 5);
+      drawDot(ctx, barX, barY, 12, "rgba(59,130,246,0.28)");
+      drawDot(ctx, barX, barY, 8, BAR);
+    }
+    else if (gid === "g9") {
+      // Leg Extension (Side view)
+      drawLine(ctx, cx - 44, h - 54, cx + 2, h - 54, EQUIP, 8); // seat
+      drawLine(ctx, cx - 44, h - 54, cx - 50, h - 102, EQUIP, 8); // backrest
+      drawLine(ctx, cx - 20, h - 54, cx - 20, h - 18, EQUIP, 5);
+      const hipX = cx - 36, hipY = h - 62;
+      const kneeX = cx + 2, kneeY = h - 60;
+      const shX = cx - 42, shY = h - 102;
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 9);
+      drawDot(ctx, shX - 2, shY - 12, 9, BODY);
+      drawLine(ctx, hipX, hipY, kneeX, kneeY, BODY, 7);
+      drawGlow(ctx, (hipX + kneeX) / 2, hipY - 6, 22, p);
+      // Lower leg swings from 90 deg down to straight horizontal
+      const ang = lerp(Math.PI / 2, 0.05, p);
+      const ankleX = kneeX + Math.cos(ang) * 42;
+      const ankleY = kneeY + Math.sin(ang) * 42;
+      drawLine(ctx, kneeX, kneeY, ankleX, ankleY, BODY, 6);
+      drawDot(ctx, ankleX + 4, ankleY, 7, BAR); // roller pad
+    }
+    else if (gid === "g10") {
+      // Smith Overhead Press (Front/Side view)
+      drawLine(ctx, cx - 22, h - 40, cx + 12, h - 40, EQUIP, 7);
+      drawLine(ctx, cx - 22, h - 40, cx - 26, h - 98, EQUIP, 7);
+      drawLine(ctx, cx + 2, 10, cx + 2, h - 18, "#334155", 2);
+      const hipX = cx - 10, hipY = h - 48;
+      const shX = cx - 14, shY = h - 88;
+      drawLine(ctx, hipX, hipY, cx + 20, h - 46, LIMB, 6);
+      drawLine(ctx, cx + 20, h - 46, cx + 24, h - 18, LIMB, 5);
+      drawLine(ctx, hipX, hipY, shX, shY, BODY, 9);
+      drawDot(ctx, shX - 2, shY - 14, 9, BODY);
+      drawGlow(ctx, shX + 4, shY - 2, 22, p);
+      // Bar vertical press
+      const barX = cx + 2;
+      const barY = lerp(shY - 10, shY - 56, p);
+      const elbX = lerp(shX + 12, (shX + barX) / 2 + 4, p);
+      const elbY = lerp(shY + 14, (shY + barY) / 2 + 2, p);
+      drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+      drawLine(ctx, elbX, elbY, barX, barY, BODY, 5);
+      drawDot(ctx, barX, barY, 12, "rgba(59,130,246,0.28)");
+      drawDot(ctx, barX, barY, 8, BAR);
+    }
+    else if (gid === "g11") {
+      // Lateral Raise (Front view)
+      // Standing body
+      drawLine(ctx, cx - 10, h - 54, cx - 12, h - 18, LIMB, 6);
+      drawLine(ctx, cx + 10, h - 54, cx + 12, h - 18, LIMB, 6);
+      drawLine(ctx, cx, h - 54, cx, h - 102, BODY, 14);
+      drawDot(ctx, cx, h - 116, 9, BODY);
+      drawGlow(ctx, cx - 22, h - 100, 18, p);
+      drawGlow(ctx, cx + 22, h - 100, 18, p);
+      // Arms raise to shoulder height (not above)
+      const ang = lerp(1.35, 0.08, p); // radians below horizontal
+      [-1, 1].forEach(s => {
+        const shX = cx + s * 16, shY = h - 100;
+        const elbX = shX + s * Math.cos(ang) * 26;
+        const elbY = shY + Math.sin(ang) * 26;
+        const handX = elbX + s * Math.cos(ang - 0.15) * 24;
+        const handY = elbY + Math.sin(ang - 0.15) * 24;
+        drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+        drawLine(ctx, elbX, elbY, handX, handY, BODY, 5);
+        drawDot(ctx, handX, handY, 6, "#f59e0b");
+      });
+    }
+    else if (gid === "g12") {
+      // Overhead Triceps Extension (Side view)
+      // Standing torso
+      drawLine(ctx, cx - 6, h - 52, cx - 10, h - 18, LIMB, 6);
+      drawLine(ctx, cx + 6, h - 52, cx + 12, h - 18, LIMB, 6);
+      drawLine(ctx, cx, h - 52, cx + 4, h - 98, BODY, 10);
+      drawDot(ctx, cx + 6, h - 112, 9, BODY);
+      // Upper arm fixed overhead!
+      const shX = cx + 4, shY = h - 96;
+      const elbX = cx + 12, elbY = h - 134;
+      drawLine(ctx, shX, shY, elbX, elbY, BODY, 6);
+      drawGlow(ctx, cx + 2, h - 115, 20, 1 - p * 0.3);
+      // Forearm extends from behind head to straight up
+      const ang = lerp(2.55, 0.55, p);
+      const handX = elbX - Math.sin(ang) * 32;
+      const handY = elbY - Math.cos(ang) * 32;
+      drawLine(ctx, elbX, elbY, handX, handY, BODY, 5);
+      // Cable from low behind
+      drawLine(ctx, cx - 65, h - 18, handX, handY, "#64748b", 2);
+      drawDot(ctx, handX, handY, 6, BAR);
+    }
+    else if (gid === "g13") {
+      // Hanging Leg Raise (Side view)
+      // Pullup bar
+      drawLine(ctx, cx - 50, 16, cx + 50, 16, EQUIP, 5);
+      const handX = cx, handY = 18;
+      const shX = cx, shY = 52;
+      const hipX = lerp(cx, cx + 10, p);
+      const hipY = lerp(94, 88, p);
+      drawLine(ctx, handX, handY, shX, shY, BODY, 5);
+      drawDot(ctx, shX + 6, shY - 12, 8, BODY);
+      drawLine(ctx, shX, shY, hipX, hipY, BODY, 9);
+      drawGlow(ctx, (shX + hipX) / 2 + 6, (shY + hipY) / 2 + 4, 22, p);
+      // Legs curl up with pelvic tilt
+      const legAng = lerp(1.52, -0.18, p);
+      const kneeX = hipX + Math.cos(legAng) * 30;
+      const kneeY = hipY + Math.sin(legAng) * 30;
+      const footX = kneeX + Math.cos(legAng + 0.35) * 28;
+      const footY = kneeY + Math.sin(legAng + 0.35) * 28;
+      drawLine(ctx, hipX, hipY, kneeX, kneeY, BODY, 7);
+      drawLine(ctx, kneeX, kneeY, footX, footY, BODY, 6);
+      drawArrow(ctx, cx + 48, isContracting ? h - 42 : h - 82, cx + 48, isContracting ? h - 82 : h - 42, isContracting ? "#60a5fa" : "#6ee7b7");
+    }
+  }
+
+  function animLoop(ts) {
+    if (!lastFrameTs) lastFrameTs = ts;
+    const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+    lastFrameTs = ts;
+    if (!animPaused && activeTab === "guide") {
+      animTime += dt * animSpeed;
+      for (let i = 0; i < activeCanvases.length; i++) {
+        drawExerciseFrame(activeCanvases[i], animTime);
+      }
+    }
+    animRafId = requestAnimationFrame(animLoop);
+  }
+  function startAnimLoop() {
+    if (!animRafId) {
+      lastFrameTs = 0;
+      animRafId = requestAnimationFrame(animLoop);
+    }
+    // Immediate first frame draw
+    for (let i = 0; i < activeCanvases.length; i++) {
+      drawExerciseFrame(activeCanvases[i], animTime);
+    }
+  }
+
+  guideBtns.forEach(b => b.addEventListener("click", () => { curCat = b.dataset.cat; renderGuides(); startAnimLoop(); }));
+  window.addEventListener("resize", () => { if (activeTab === "guide") initGuideCanvases(); });
   renderGuides();
 
   // --- BACKUP / RESTORE ---
